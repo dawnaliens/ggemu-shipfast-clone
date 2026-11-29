@@ -359,10 +359,16 @@ function LocalizedGameDetailPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4 text-left sm:max-w-md sm:gap-6">
-                <Stat label={t.plays} value={game.plays_count ?? 0} />
-                <Stat label={t.views} value={game.views_count ?? 0} />
-              </div>
+              {typeof game.plays_count === 'number' || typeof game.views_count === 'number' ? (
+                <div className="grid grid-cols-2 gap-4 text-left sm:max-w-md sm:gap-6">
+                  {typeof game.plays_count === 'number' ? (
+                    <Stat label={t.plays} value={game.plays_count} />
+                  ) : null}
+                  {typeof game.views_count === 'number' ? (
+                    <Stat label={t.views} value={game.views_count} />
+                  ) : null}
+                </div>
+              ) : null}
             </div>
           </section>
 
