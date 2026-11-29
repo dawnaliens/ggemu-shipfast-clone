@@ -213,9 +213,9 @@ export function SiteFooter({ locale }: { locale: Locale }) {
         </div>
 
         <div className="mt-8 border-t border-base-300 pt-5">
-          <p className="font-medium text-base-content">{t.copyright}</p>
+          <p className="font-medium text-base-content">Tiny Web Game</p>
           <p className="mt-2 max-w-5xl leading-6 text-base-content/55">
-            {t.disclaimer}
+            Games are embedded from GGEMU. Game rights belong to their respective owners.
           </p>
         </div>
       </div>
