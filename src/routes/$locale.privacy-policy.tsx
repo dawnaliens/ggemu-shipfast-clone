@@ -2,53 +2,30 @@ import { createFileRoute } from '@tanstack/react-router'
 
 import { SiteLayout } from '#/components/site-layout'
 import { normalizeLocale } from '#/lib/i18n'
-import { getLocalizedSeoLinks, getSeoOrigin } from '#/lib/seo'
+import { getSeoOrigin } from '#/lib/seo'
 
 const privacySections = [
   {
-    title: 'Information collected',
-    body:
-      'The website may collect basic technical information such as browser type, device information, pages visited, referring pages, and approximate usage activity. If users contact the site operator, the information provided in that message may also be processed for support and response purposes.',
+    title: 'Embedded games',
+    body: 'Opening a game player connects your browser to GGEMU. The player may use cookies or browser storage and may display its own advertising.',
   },
   {
-    title: 'How information is used',
-    body:
-      'Information may be used to operate the website, improve performance, understand general usage trends, prevent abuse, respond to requests, and maintain the safety and reliability of the service.',
+    title: 'Hosting and analytics',
+    body: 'Cloudflare processes connection information to serve and protect the site. Tiny Web Game uses PVUV to measure visits.',
   },
   {
-    title: 'Cookies and similar technologies',
-    body:
-      'Cookies, local storage, or similar technologies may be used to remember preferences, support analytics, and improve the browsing experience. Users can control cookies through browser settings, although some features may not work as expected if storage is disabled.',
-  },
-  {
-    title: 'Third-party services',
-    body:
-      'The website may use third-party services for hosting, analytics, advertising, embedded content, or game delivery. These providers may process information according to their own privacy policies and terms.',
-  },
-  {
-    title: 'Data retention',
-    body:
-      'Information is retained only as long as reasonably necessary for operational, legal, security, or support purposes. Retention periods may vary depending on the type of information and the reason it is processed.',
-  },
-  {
-    title: 'Contact',
-    body:
-      'Users may contact the site operator with privacy questions, correction requests, or removal requests using the contact details provided on the website.',
+    title: 'Recently played',
+    body: 'Your browser stores which Tiny Web Game links you opened to play. Clear this site’s browser data to remove the list. You can play without an account.',
   },
 ]
 
 export const Route = createFileRoute('/$locale/privacy-policy')({
   loader: () => getSeoOrigin(),
-  head: ({ loaderData, params }) => ({
-    links: loaderData
-      ? getLocalizedSeoLinks({
-          locale: normalizeLocale(params.locale),
-          origin: loaderData,
-          path: '/privacy-policy',
-        })
-      : undefined,
+  head: ({ loaderData }) => ({
+    links: loaderData ? [{ rel: 'canonical', href: `${loaderData}/privacy` }] : [],
     meta: [
-      { title: 'Privacy Policy' },
+      { title: 'Privacy | Tiny Web Game' },
+      { name: 'robots', content: 'noindex' },
       {
         name: 'description',
         content:
@@ -66,7 +43,7 @@ function PrivacyPolicyPage() {
   return (
     <SiteLayout locale={lang}>
       <LegalPage
-        intro="This Privacy Policy explains how information may be collected, used, and handled when visitors use this website. It is intended as general information and may be updated from time to time."
+        intro="Tiny Web Game presents an independently written catalog and embeds games hosted by GGEMU."
         sections={privacySections}
         title="Privacy Policy"
       />
@@ -101,6 +78,9 @@ function LegalPage({
           </section>
         ))}
       </div>
+      <a className="link mt-6 inline-block" href="https://ggemu.com/en/privacy-policy">
+        GGEMU privacy policy
+      </a>
     </article>
   )
 }

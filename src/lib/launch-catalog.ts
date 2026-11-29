@@ -1,0 +1,53 @@
+import type { PublicGame } from './ggemu'
+
+export const productionHost = 'tinywebgame.com'
+
+const game = (
+  id: string,
+  upstreamSlug: string,
+  name: string,
+  description: string,
+  howToPlay: string,
+  category: string,
+): { id: string; embedUrl: string; metadata: PublicGame } => ({
+  id,
+  embedUrl: `https://ggemu.com/en/game/${upstreamSlug}?embed=1&theme=dark`,
+  metadata: {
+    url_slug: id,
+    name,
+    description,
+    how_to_play: howToPlay,
+    categories: [category],
+    languages: ['English'],
+    platform: 'HTML5',
+    platform_slug: 'html5',
+    play_online: 1,
+  },
+})
+
+export const launchCatalog = [
+  game(
+    'minesweeper',
+    'minesweeper-html5-1990',
+    'Minesweeper',
+    'Clear every safe square while leaving the mines untouched.',
+    'Reveal a square to see how many mines touch it, including diagonals. Flag covered squares when the clues confirm a mine. On desktop, try right-clicking to flag. Start with the smallest board while learning.',
+    'Logic puzzle',
+  ),
+  game(
+    'ebb',
+    'ebb-html5',
+    'EBB',
+    'Guide a small person made of water through rooms that combine movement and environmental puzzles.',
+    'Use WASD to move and Space to jump. Press Space again in the air to double jump. The first level is The Sunken Conservatory. Look for the exit and try one interaction at a time.',
+    'Puzzle-platformer',
+  ),
+]
+
+export function findLaunchGame(id: string) {
+  return launchCatalog.find((entry) => entry.id === id)
+}
+
+export function isIndexablePath(path: string) {
+  return path === '/' || launchCatalog.some(({ id }) => path === `/games/${id}`)
+}

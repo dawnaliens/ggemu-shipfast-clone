@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
 
 import type { Locale, PublicGame } from '#/lib/ggemu'
+import { findLaunchGame } from '#/lib/launch-catalog'
 import { getI18n } from '#/lib/i18n'
 
 const RECENT_PLAYED_GAMES_KEY = 'ggemu-recent-played-games'
@@ -126,7 +127,7 @@ function readRecentPlayedGames() {
     const parsed = value ? JSON.parse(value) : []
 
     return Array.isArray(parsed)
-      ? parsed.filter(isRecentPlayedGame).slice(0, RECENT_PLAYED_GAMES_LIMIT)
+      ? parsed.filter(isRecentPlayedGame).filter(({ id }) => findLaunchGame(id)).slice(0, RECENT_PLAYED_GAMES_LIMIT)
       : []
   } catch {
     return []

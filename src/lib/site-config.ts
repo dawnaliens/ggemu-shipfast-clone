@@ -20,6 +20,7 @@ const siteConfigKeys = [
   'GGEMU_REFCODE',
   'GOOGLE_ADSENSE_CLIENT',
   'GOOGLE_ANALYTICS_ID',
+  'PVUV_SITE_ID',
 ] as const satisfies readonly SiteConfigKey[]
 
 export const siteTemplates = [

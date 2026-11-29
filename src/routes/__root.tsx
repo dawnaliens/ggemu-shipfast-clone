@@ -5,9 +5,11 @@ import {
   Outlet,
   Scripts,
   createRootRoute,
+  notFound,
   useRouterState,
 } from '@tanstack/react-router'
 
+import { findLaunchGame, isIndexablePath, productionHost } from '#/lib/launch-catalog'
 import { ThirdPartyScripts } from '#/components/third-party-scripts'
 import { getDocumentLang, getSeoOrigin } from '#/lib/seo'
 import { serializeSiteConfig, siteConfig } from '#/lib/site-config'
@@ -36,12 +38,25 @@ function getPwaInstallInitScript() {
 }
 
 export const Route = createRootRoute({
+  beforeLoad: ({ location }) => {
+    const path = location.pathname
+    if (path === '/en' || path === '/en/privacy-policy') return
+
+    const gameRoute = /^\/en\/games\/([^/]+)(?:\/play)?$/.exec(path)
+    if (!gameRoute || !findLaunchGame(gameRoute[1])) throw notFound()
+  },
   loader: () => getSeoOrigin(),
-  head: ({ loaderData }) => {
+  head: ({ loaderData, matches }) => {
+    const matchedPath = matches.at(-1)?.pathname ?? ''
+    const path = matchedPath === '/en' ? '/' : matchedPath.slice(3)
+    const canIndex =
+      loaderData && new URL(loaderData).hostname === productionHost &&
+      isIndexablePath(path)
     const defaultSocialImage = getDefaultSocialImage(loaderData)
 
     return {
       meta: [
+        ...(!canIndex ? [{ name: 'robots', content: 'noindex' }] : []),
         {
           charSet: 'utf-8',
         },
@@ -244,6 +259,8 @@ function getMaintenanceMessages(locale: string) {
 
 function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
   const pathname = useRouterState({ select: (state) => state.location.pathname })
+  const origin = Route.useLoaderData()
+  const trackProduction = origin && new URL(origin).hostname === productionHost
 
   return (
     <html lang={getDocumentLang(pathname)}>
@@ -265,6 +282,14 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
           }}
         />
         <ThirdPartyScripts pathname={pathname} />
+        {trackProduction && siteConfig.PVUV_SITE_ID ? (
+          <script
+            defer
+            src="https://www.pvuv.ai/f.js"
+            data-api="https://in.pvuv.ai"
+            data-site={siteConfig.PVUV_SITE_ID}
+          />
+        ) : null}
       </head>
       <body>
         {children}

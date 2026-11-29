@@ -1,9 +1,9 @@
-import { Link, useRouterState } from '@tanstack/react-router'
+import { Link } from '@tanstack/react-router'
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 
 import type { Locale } from '#/lib/ggemu'
-import { getI18n, normalizeLocale } from '#/lib/i18n'
+import { getI18n } from '#/lib/i18n'
 import { siteConfig } from '#/lib/site-config'
 import { getSiteThemes, normalizeSiteTheme } from '#/lib/site-themes'
 
@@ -19,13 +19,10 @@ export function SiteLayout({
   locale: Locale
 }) {
   const t = getI18n(locale).layout
-  const location = useRouterState({ select: (state) => state.location })
   const siteThemes = getSiteThemes()
   const [theme, setTheme] = useState(() => normalizeSiteTheme(null))
   const [isThemeMenuOpen, setIsThemeMenuOpen] = useState(false)
-  const [isLocaleMenuOpen, setIsLocaleMenuOpen] = useState(false)
   const themeMenuRef = useRef<HTMLDetailsElement>(null)
-  const localeMenuRef = useRef<HTMLDetailsElement>(null)
   const canSwitchTheme = siteThemes.length > 1
 
   useEffect(() => {
@@ -44,12 +41,8 @@ export function SiteLayout({
         return
       }
 
-      if (
-        !themeMenuRef.current?.contains(target) &&
-        !localeMenuRef.current?.contains(target)
-      ) {
+      if (!themeMenuRef.current?.contains(target)) {
         setIsThemeMenuOpen(false)
-        setIsLocaleMenuOpen(false)
       }
     }
 
@@ -65,16 +58,6 @@ export function SiteLayout({
     setIsThemeMenuOpen(false)
     document.documentElement.dataset.theme = nextTheme
     window.localStorage.setItem('retro-games-theme', nextTheme)
-  }
-
-  function handleLocaleChange(nextValue: string) {
-    const nextLocale = normalizeLocale(nextValue)
-    const nextPath = location.pathname.replace(
-      /^\/(zh-CN|en|ja)(?=\/|$)/,
-      `/${nextLocale}`,
-    )
-
-    window.location.assign(nextPath)
   }
 
   return (
@@ -114,34 +97,6 @@ export function SiteLayout({
                     {t.games}
                   </Link>
                 </li>
-                <li>
-                  <Link
-                    params={{ locale }}
-                    search={{ region: undefined }}
-                    to="/$locale/deals"
-                  >
-                    <i className="ri-price-tag-3-line" />
-                    {t.deals}
-                  </Link>
-                </li>
-                <li>
-                  <Link params={{ locale }} to="/$locale/play-my-rom">
-                    <i className="ri-gamepad-line" />
-                    {t.playMyRom}
-                  </Link>
-                </li>
-                <li>
-                  <Link params={{ locale }} to="/$locale/blog">
-                    <i className="ri-article-line" />
-                    {t.blog}
-                  </Link>
-                </li>
-                <li>
-                  <Link params={{ locale }} to="/$locale/about">
-                    <i className="ri-information-line" />
-                    {t.about}
-                  </Link>
-                </li>
               </ul>
             </nav>
           )}
@@ -161,8 +116,7 @@ export function SiteLayout({
                   onClick={(event) => {
                     event.preventDefault()
                     setIsThemeMenuOpen((isOpen) => !isOpen)
-                    setIsLocaleMenuOpen(false)
-                  }}
+                              }}
                 >
                   <i className="ri-palette-line" />
                   {t.theme}
@@ -186,42 +140,6 @@ export function SiteLayout({
                 </ul>
               </details>
             ) : null}
-
-            <details
-              className="dropdown dropdown-end"
-              onToggle={(event) => setIsLocaleMenuOpen(event.currentTarget.open)}
-              open={isLocaleMenuOpen}
-              ref={localeMenuRef}
-            >
-              <summary
-                className="btn btn-sm btn-ghost border border-base-300"
-                onClick={(event) => {
-                  event.preventDefault()
-                  setIsLocaleMenuOpen((isOpen) => !isOpen)
-                  setIsThemeMenuOpen(false)
-                }}
-              >
-                <i className="ri-global-line" />
-                {locale === 'zh-CN' ? '中文' : locale === 'en' ? 'EN' : '日本語'}
-              </summary>
-              <ul className="menu dropdown-content z-50 mt-3 w-36 rounded-box border border-base-300 bg-base-100 p-2 shadow-xl">
-                <li>
-                  <button onClick={() => handleLocaleChange('zh-CN')} type="button">
-                    中文
-                  </button>
-                </li>
-                <li>
-                  <button onClick={() => handleLocaleChange('en')} type="button">
-                    English
-                  </button>
-                </li>
-                <li>
-                  <button onClick={() => handleLocaleChange('ja')} type="button">
-                    日本語
-                  </button>
-                </li>
-              </ul>
-            </details>
           </div>
         </div>
       </header>
@@ -255,7 +173,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
                 </p>
               </div>
             </div>
-            <p className="mt-4 leading-6">{t.footer}</p>
+            <p className="mt-4 leading-6">Small browser puzzles for a short break.</p>
             <a
               className="mt-4 badge badge-sm badge-outline gap-2 p-3"
               href="https://ggemu.com"
@@ -275,43 +193,6 @@ export function SiteFooter({ locale }: { locale: Locale }) {
                 <i className="ri-home-5-line mr-1" />
                 {t.games}
               </Link>
-              <Link
-                className="link-hover link"
-                params={{ locale }}
-                search={{ region: undefined }}
-                to="/$locale/deals"
-              >
-                <i className="ri-price-tag-3-line mr-1" />
-                {t.deals}
-              </Link>
-              <Link
-                className="link-hover link"
-                params={{ locale }}
-                to="/$locale/live"
-              >
-                <i className="ri-live-line mr-1" />
-                {t.live}
-              </Link>
-              <Link
-                className="link-hover link"
-                params={{ locale }}
-                to="/$locale/play-my-rom"
-              >
-                <i className="ri-gamepad-line mr-1" />
-                {t.playMyRom}
-              </Link>
-              <Link className="link-hover link" params={{ locale }} to="/$locale/blog">
-                <i className="ri-article-line mr-1" />
-                {t.blog}
-              </Link>
-              <Link
-                className="link-hover link"
-                params={{ locale }}
-                to="/$locale/about"
-              >
-                <i className="ri-information-line mr-1" />
-                {t.about}
-              </Link>
             </div>
           </nav>
 
@@ -326,13 +207,6 @@ export function SiteFooter({ locale }: { locale: Locale }) {
                 to="/$locale/privacy-policy"
               >
                 {t.privacyPolicy}
-              </Link>
-              <Link
-                className="link-hover link"
-                params={{ locale }}
-                to="/$locale/terms-of-service"
-              >
-                {t.termsOfService}
               </Link>
             </div>
           </nav>

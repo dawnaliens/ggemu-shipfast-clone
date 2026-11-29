@@ -27,7 +27,6 @@ import {
   getI18n,
   normalizeLocale,
 } from '#/lib/i18n'
-import { getAlternateLinksFromCanonical } from '#/lib/seo'
 
 export const Route = createFileRoute('/$locale/games/$gameId')({
   beforeLoad: ({ location, params }) => {
@@ -72,7 +71,7 @@ export const Route = createFileRoute('/$locale/games/$gameId')({
     const seo = buildGameDetailSeo(game, locale)
     const image = game.game_cover
     const faqItems = getGameDetailFaqs(game, locale)
-    const playPath = buildGamePlayPath(locale, params.gameId)
+    const playPath = buildGamePlayPath(params.gameId)
     const structuredData = buildGameStructuredData({
       canonicalUrl,
       faqItems,
@@ -92,7 +91,6 @@ export const Route = createFileRoute('/$locale/games/$gameId')({
             startUrl: playPath,
           }),
         },
-        ...getAlternateLinksFromCanonical(canonicalUrl),
       ],
       meta: [
         { title: seo.title },
@@ -144,12 +142,8 @@ function getGameRouteId(game: PublicGame) {
   return game.url_slug?.trim() || game._id?.trim() || ''
 }
 
-function buildGamePlayPath(locale: Locale, gameId: string) {
-  return `/${locale}/games/${encodeURIComponent(gameId)}/play`
-}
-
-function buildGameDownloadPath(locale: Locale, gameId: string) {
-  return `/${locale}/games/${encodeURIComponent(gameId)}/download`
+function buildGamePlayPath(gameId: string) {
+  return `/games/${encodeURIComponent(gameId)}/play`
 }
 
 function buildGameManifestHref({
@@ -271,8 +265,7 @@ function LocalizedGameDetailPage() {
   const categories = game.categories ?? []
   const languages = game.languages ?? []
   const faqItems = getGameDetailFaqs(game, lang)
-  const playPath = buildGamePlayPath(lang, gameId)
-  const downloadPath = buildGameDownloadPath(lang, gameId)
+  const playPath = buildGamePlayPath(gameId)
 
   if (pathname.endsWith('/play') || pathname.endsWith('/download')) {
     return <Outlet />
@@ -347,6 +340,8 @@ function LocalizedGameDetailPage() {
               <div className="grid gap-3 sm:flex sm:flex-row">
                 <a
                   className="btn btn-primary btn-lg px-8 text-primary-content hover:text-primary-content sm:w-auto"
+                  data-pvuv-event="play_start"
+                  data-pvuv-game={gameId}
                   href={playPath}
                   onClick={() => saveRecentPlayedGame(game, gameId)}
                   rel="noreferrer"
@@ -356,15 +351,6 @@ function LocalizedGameDetailPage() {
                   {t.play}
                 </a>
                 <div className="grid grid-cols-2 gap-3 sm:contents">
-                  <a
-                    className="btn btn-outline btn-lg w-full px-5 sm:w-auto"
-                    href={downloadPath}
-                    rel="noreferrer"
-                    target="_blank"
-                  >
-                    <i className="ri-download-cloud-2-line text-xl" />
-                    {t.install}
-                  </a>
                   <GameShareActions
                     canonicalUrl={canonicalUrl}
                     game={game}

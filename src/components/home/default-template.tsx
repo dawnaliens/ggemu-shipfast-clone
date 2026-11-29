@@ -1,14 +1,12 @@
 import {
   GamesSection,
-  HomeFaqSection,
-  HomeLatestBlogPostsSection,
   SearchForm,
 } from './shared'
 import { RecentPlayedGamesSection } from './recent-played-games'
 import type { HomeTemplateProps } from './types'
 
 export function DefaultHomeTemplate(props: HomeTemplateProps) {
-  const { lang, latestBlogPosts, t } = props
+  const { lang } = props
 
   return (
     <>
@@ -18,10 +16,10 @@ export function DefaultHomeTemplate(props: HomeTemplateProps) {
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-6 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <h1 className="text-4xl font-semibold leading-tight text-base-content sm:text-5xl">
-              {t.title}
+              Play Browser Puzzle Games
             </h1>
             <p className="mt-3 text-base leading-7 text-base-content/70 sm:text-lg">
-              {t.subtitle}
+              Pick a quick game of Minesweeper or explore the water puzzles in EBB.
             </p>
           </div>
 
@@ -36,8 +34,6 @@ export function DefaultHomeTemplate(props: HomeTemplateProps) {
         showHeader={false}
       />
 
-      <HomeLatestBlogPostsSection blogPosts={latestBlogPosts} lang={lang} />
-      <HomeFaqSection lang={lang} />
     </>
   )
 }

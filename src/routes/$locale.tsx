@@ -23,7 +23,6 @@ import {
   getPokiDailyLayoutSeed,
 } from '#/components/home/poki-like-template'
 import { SidenavHomeTemplate } from '#/components/home/sidenav-template'
-import { HOME_BLOG_POST_LIMIT } from '#/components/home/shared'
 import type { Filters, HomeLoaderData } from '#/components/home/types'
 import { TwoColumnHomeTemplate } from '#/components/home/two-column-template'
 import { SiteLayout } from '#/components/site-layout'
@@ -32,7 +31,6 @@ import {
   type GameSearchResult,
   type Locale,
   getGameFilterOptions,
-  searchBlogPosts,
   searchGames,
 } from '#/lib/ggemu'
 import { getI18n, normalizeLocale } from '#/lib/i18n'
@@ -42,7 +40,7 @@ import {
   normalizeSiteTemplate,
   siteConfig,
 } from '#/lib/site-config'
-import { getLocalizedSeoLinks, getSeoOrigin } from '#/lib/seo'
+import { getSeoOrigin } from '#/lib/seo'
 
 const DEFAULT_HOME_REQUEST_SIZE = 20
 
@@ -113,13 +111,11 @@ export const Route = createFileRoute('/$locale')({
         newArrival,
         platformResults,
         filterOptions,
-        latestBlogPosts,
       ] = await Promise.all([
         getSeoOrigin(),
         loadFeatureGames(locale, 'newest', FEATURE_NEW_ARRIVAL_LIMIT),
         loadFeaturePlatformGames(locale),
         loadGameFilterOptions(),
-        loadLatestBlogPosts(),
       ])
 
       return {
@@ -130,12 +126,12 @@ export const Route = createFileRoute('/$locale')({
         }),
         filterOptions,
         layoutSeed: getPokiDailyLayoutSeed(),
-        latestBlogPosts,
+        latestBlogPosts: [],
         seoOrigin,
       }
     }
 
-    const [seoOrigin, result, filterOptions, latestBlogPosts] = await Promise.all([
+    const [seoOrigin, result, filterOptions] = await Promise.all([
       getSeoOrigin(),
       searchGames({
         data: {
@@ -147,34 +143,32 @@ export const Route = createFileRoute('/$locale')({
         },
       }),
       loadGameFilterOptions(),
-      loadLatestBlogPosts(),
     ])
 
     return {
       ...result,
       filterOptions,
       layoutSeed: getPokiDailyLayoutSeed(),
-      latestBlogPosts,
+      latestBlogPosts: [],
       seoOrigin,
     }
   },
-  head: ({ loaderData, params, match, matches }) => {
+  head: ({ loaderData, match, matches }) => {
     if (matches.at(-1)?.routeId !== match.routeId) {
       return {}
     }
 
     const data = loaderData as unknown as HomeLoaderData | undefined
-    const locale = normalizeLocale(params.locale)
-    const meta = getI18n(locale).homeSeo
+    const meta = {
+      title: 'Tiny Web Game | Play Browser Puzzle Games',
+      description: 'Play Minesweeper and EBB, two browser puzzle games you can start without a download.',
+      keywords: 'browser puzzle games, Minesweeper, EBB',
+    }
     const isTemplatePreview = Boolean(getSearchTemplate(match.search))
 
     return {
       links: data?.seoOrigin
-        ? getLocalizedSeoLinks({
-            locale,
-            origin: data.seoOrigin,
-            path: '/',
-          })
+        ? [{ rel: 'canonical', href: `${data.seoOrigin}/` }]
         : undefined,
       meta: [
         { title: meta.title },
@@ -321,17 +315,6 @@ function LocalizedHomePage() {
       <DefaultHomeTemplate {...templateProps} />
     </SiteLayout>
   )
-}
-
-async function loadLatestBlogPosts() {
-  const result = await searchBlogPosts({
-    data: {
-      limit: HOME_BLOG_POST_LIMIT,
-      page: 1,
-    },
-  }).catch(() => null)
-
-  return result?.blogPosts ?? []
 }
 
 async function loadGameFilterOptions() {

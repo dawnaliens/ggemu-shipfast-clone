@@ -5,6 +5,23 @@ import { routeTree } from './routeTree.gen'
 export function getRouter() {
   const router = createTanStackRouter({
     routeTree,
+    rewrite: {
+      input: ({ url }) => {
+        const path = url.pathname
+        if (path === '/') url.pathname = '/en'
+        else if (path === '/privacy') url.pathname = '/en/privacy-policy'
+        else if (path.startsWith('/games/')) url.pathname = `/en${path}`
+        return url
+      },
+      output: ({ url }) => {
+        if (url.pathname === '/en') url.pathname = '/'
+        else if (url.pathname === '/en/privacy-policy') url.pathname = '/privacy'
+        else if (url.pathname.startsWith('/en/games/')) {
+          url.pathname = url.pathname.slice(3)
+        }
+        return url
+      },
+    },
     scrollRestoration: true,
     defaultPreload: 'intent',
     defaultPreloadStaleTime: 0,
