@@ -127,7 +127,11 @@ function readRecentPlayedGames() {
     const parsed = value ? JSON.parse(value) : []
 
     return Array.isArray(parsed)
-      ? parsed.filter(isRecentPlayedGame).filter(({ id }) => findLaunchGame(id)).slice(0, RECENT_PLAYED_GAMES_LIMIT)
+      ? parsed.filter(isRecentPlayedGame).flatMap((game) => {
+          const entry = findLaunchGame(game.id)
+          if (!entry) return []
+          return [{ ...game, cover: entry.metadata.game_cover }]
+        }).slice(0, RECENT_PLAYED_GAMES_LIMIT)
       : []
   } catch {
     return []

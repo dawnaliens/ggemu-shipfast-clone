@@ -375,6 +375,10 @@ ShipFast 面向 Cloudflare Workers 设计。
 
 ---
 
+## Tiny Web Game 上架检查
+
+在 `src/lib/launch-catalog.ts` 新增游戏时，必须填写封面 URL。优先使用 GGEMU 对应游戏页的原封面。发布前打开首页卡片和游戏详情页，确认两处图片均成功加载。
+
 ## 推荐上线流程
 
 ```text
