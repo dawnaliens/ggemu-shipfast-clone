@@ -70,6 +70,7 @@ export const Route = createFileRoute('/$locale/games/$gameId')({
     const locale = normalizeLocale(params.locale)
     const seo = buildGameDetailSeo(game, locale)
     const image = game.game_cover
+    const imageAlt = `${game.name} game cover`
     const faqItems = getGameDetailFaqs(game, locale)
     const playPath = buildGamePlayPath(params.gameId)
     const structuredData = buildGameStructuredData({
@@ -101,11 +102,15 @@ export const Route = createFileRoute('/$locale/games/$gameId')({
         { property: 'og:type', content: 'website' },
         { property: 'og:url', content: canonicalUrl },
         { property: 'og:locale', content: toOpenGraphLocale(locale) },
-        ...(image ? [{ property: 'og:image', content: image }] : []),
+        ...(image ? [
+          { property: 'og:image', content: image },
+          { property: 'og:image:alt', content: imageAlt },
+          { name: 'twitter:image', content: image },
+          { name: 'twitter:image:alt', content: imageAlt },
+        ] : []),
         { name: 'twitter:card', content: image ? 'summary_large_image' : 'summary' },
         { name: 'twitter:title', content: seo.title },
         { name: 'twitter:description', content: seo.description },
-        ...(image ? [{ name: 'twitter:image', content: image }] : []),
       ],
       scripts: [
         {
@@ -189,7 +194,7 @@ function buildGameStructuredData({
   locale: Locale
   seo: ReturnType<typeof buildGameDetailSeo>
 }) {
-  const homeUrl = new URL(`/${locale}`, canonicalUrl).toString()
+  const homeUrl = new URL('/', canonicalUrl).toString()
   const gameSchema = {
     '@context': 'https://schema.org',
     '@type': 'VideoGame',
@@ -279,7 +284,7 @@ function LocalizedGameDetailPage() {
             <div className="breadcrumbs text-sm">
               <ul className="min-w-0">
                 <li>
-                  <Link params={{ locale: lang }} search={{}} to="/$locale">
+                  <Link to="/">
                     {t.home}
                   </Link>
                 </li>

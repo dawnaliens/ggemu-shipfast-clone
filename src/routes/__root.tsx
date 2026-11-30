@@ -9,7 +9,7 @@ import {
   useRouterState,
 } from '@tanstack/react-router'
 
-import { findLaunchGame, isIndexablePath, productionHost } from '#/lib/launch-catalog'
+import { findLaunchGame, isIndexablePath, productionHost, siteDescription } from '#/lib/launch-catalog'
 import { ThirdPartyScripts } from '#/components/third-party-scripts'
 import { getDocumentLang, getSeoOrigin } from '#/lib/seo'
 import { serializeSiteConfig, siteConfig } from '#/lib/site-config'
@@ -17,6 +17,7 @@ import { getSiteThemeInitScript } from '#/lib/site-themes'
 import appCss from '../styles.css?url'
 
 const defaultSocialImagePath = '/og.png'
+const defaultSocialImageAlt = 'Tiny Web Game — play Minesweeper and EBB in your browser.'
 const secretGameUrl = 'https://clever-spider-5915.puter.site/'
 
 function getDefaultSocialImage(origin?: string) {
@@ -52,6 +53,8 @@ export const Route = createRootRoute({
     const canIndex =
       loaderData && new URL(loaderData).hostname === productionHost &&
       isIndexablePath(path)
+    const gameMatch = /^\/games\/([^/]+)(?:\/play)?$/.exec(path)
+    const gameHasCover = gameMatch && findLaunchGame(gameMatch[1])?.metadata.game_cover
     const defaultSocialImage = getDefaultSocialImage(loaderData)
 
     return {
@@ -69,13 +72,7 @@ export const Route = createRootRoute({
         },
         {
           name: 'description',
-          content:
-            'Play classic retro games from GBA, NES, SNES, PS1, N64, Sega Genesis, Arcade and more directly in your browser. No downloads required.',
-        },
-        {
-          name: 'keywords',
-          content:
-            'retro games online, play GBA games online, NES games online, SNES games online, PS1 games online, N64 games online, Sega Genesis games, arcade games online, browser emulator games, no download games',
+          content: siteDescription,
         },
         {
           property: 'og:title',
@@ -87,33 +84,21 @@ export const Route = createRootRoute({
         },
         {
           property: 'og:description',
-          content:
-            'Play GBA, NES, SNES, PS1, N64, Sega Genesis, Arcade and more directly in your browser. No downloads required.',
+          content: siteDescription,
         },
         {
           property: 'og:type',
           content: 'website',
         },
-        {
-          property: 'og:image',
-          content: defaultSocialImage,
-        },
-        {
-          property: 'og:image:type',
-          content: 'image/png',
-        },
-        {
-          property: 'og:image:width',
-          content: '1731',
-        },
-        {
-          property: 'og:image:height',
-          content: '909',
-        },
-        {
-          property: 'og:image:alt',
-          content: siteConfig.SITE_SLOGAN,
-        },
+        ...(gameHasCover ? [] : [
+          { property: 'og:image', content: defaultSocialImage },
+          { property: 'og:image:type', content: 'image/png' },
+          { property: 'og:image:width', content: '1200' },
+          { property: 'og:image:height', content: '630' },
+          { property: 'og:image:alt', content: defaultSocialImageAlt },
+          { name: 'twitter:image', content: defaultSocialImage },
+          { name: 'twitter:image:alt', content: defaultSocialImageAlt },
+        ]),
         {
           name: 'twitter:card',
           content: 'summary_large_image',
@@ -124,16 +109,7 @@ export const Route = createRootRoute({
         },
         {
           name: 'twitter:description',
-          content:
-            'Classic retro games playable in your browser across GBA, NES, SNES, PS1, N64, Sega Genesis, Arcade and more.',
-        },
-        {
-          name: 'twitter:image',
-          content: defaultSocialImage,
-        },
-        {
-          name: 'twitter:image:alt',
-          content: siteConfig.SITE_SLOGAN,
+          content: siteDescription,
         },
       ],
       links: [
@@ -144,11 +120,13 @@ export const Route = createRootRoute({
         {
           rel: 'icon',
           href: '/logo.png',
+          sizes: '240x240',
           type: 'image/png',
         },
         {
           rel: 'apple-touch-icon',
-          href: '/logo.png',
+          href: '/icon-192.png',
+          sizes: '192x192',
         },
         {
           rel: 'manifest',

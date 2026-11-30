@@ -20,6 +20,7 @@ export function DefaultHomeTemplate(props: HomeTemplateProps) {
             </h1>
             <p className="mt-3 text-base leading-7 text-base-content/70 sm:text-lg">
               Pick a quick game of Minesweeper or explore the water puzzles in EBB.
+              Both are free to play in your browser without a download or account.
             </p>
           </div>
 
@@ -33,7 +34,19 @@ export function DefaultHomeTemplate(props: HomeTemplateProps) {
         sectionClassName="mx-auto flex w-full max-w-7xl flex-col gap-4 px-4 py-6 sm:px-6 lg:px-8"
         showHeader={false}
       />
-
+      <section className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+        <div className="max-w-3xl space-y-3 text-base leading-7 text-base-content/70">
+          <h2 className="text-xl font-semibold text-base-content">Which game should I try?</h2>
+          <p>
+            Pick Minesweeper for a logic puzzle you can solve at your own pace. Reveal squares
+            and use the numbers to figure out where the mines are. A small board is a good place to start.
+          </p>
+          <p>
+            Pick EBB if you want to explore rooms and solve puzzles as you go. Use a keyboard
+            with WASD to move and Space to jump. Both game pages have a Play Now button and controls.
+          </p>
+        </div>
+      </section>
     </>
   )
 }

@@ -34,6 +34,7 @@ import {
   searchGames,
 } from '#/lib/ggemu'
 import { getI18n, normalizeLocale } from '#/lib/i18n'
+import { siteDescription } from '#/lib/launch-catalog'
 import {
   type SiteTemplate,
   getSiteTemplate,
@@ -161,7 +162,7 @@ export const Route = createFileRoute('/$locale')({
     const data = loaderData as unknown as HomeLoaderData | undefined
     const meta = {
       title: 'Tiny Web Game | Play Browser Puzzle Games',
-      description: 'Play Minesweeper and EBB, two browser puzzle games you can start without a download.',
+      description: siteDescription,
       keywords: 'browser puzzle games, Minesweeper, EBB',
     }
     const isTemplatePreview = Boolean(getSearchTemplate(match.search))

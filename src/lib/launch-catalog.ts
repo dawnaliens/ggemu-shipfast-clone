@@ -1,6 +1,8 @@
 import type { PublicGame } from './ggemu'
 
 export const productionHost = 'tinywebgame.com'
+export const siteDescription =
+  'Play Minesweeper and EBB, two browser puzzle games you can start without a download.'
 
 const game = (
   id: string,

@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 
+import { siteDescription } from '#/lib/launch-catalog'
 import { siteConfig } from '#/lib/site-config'
 
 const manifestCacheMaxAge = 60 * 60
@@ -40,9 +41,7 @@ export const Route = createFileRoute('/manifest.webmanifest')({
 function buildManifest(request: Request): WebAppManifest {
   const url = new URL(request.url)
   const name = getSearchValue(url, 'name') || siteConfig.SITE_NAME
-  const description =
-    getSearchValue(url, 'description') ||
-    'Play classic retro games directly in your browser. No downloads required.'
+  const description = getSearchValue(url, 'description') || siteDescription
   const startUrl = normalizeStartUrl(getSearchValue(url, 'start_url'))
 
   return {

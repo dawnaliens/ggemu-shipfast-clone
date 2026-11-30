@@ -115,7 +115,9 @@ export function getGameDetailFaqs(game: PublicGame, locale: Locale) {
     },
     {
       question: `What devices can run ${name}?`,
-      answer: `${name} usually works in modern browsers on desktop, tablet, and mobile devices. For the most stable gameplay experience, use Chrome or another mainstream browser.`,
+      answer: game.url_slug === 'ebb'
+        ? 'Use a desktop or laptop browser with a keyboard. EBB uses WASD to move and Space to jump.'
+        : `${name} is playable in a modern desktop browser.`,
     },
     ...(developer
       ? [
