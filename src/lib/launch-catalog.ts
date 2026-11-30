@@ -2,7 +2,7 @@ import type { PublicGame } from './ggemu'
 
 export const productionHost = 'tinywebgame.com'
 export const siteDescription =
-  'Play Minesweeper and EBB, two browser puzzle games you can start without a download.'
+  'Play free browser puzzle games, from Minesweeper and Sudoku to sticker puzzles and puzzle-platformers. No download needed.'
 
 const game = (
   id: string,
@@ -47,6 +47,24 @@ export const launchCatalog = [
     'Guide a small person made of water through rooms that combine movement and environmental puzzles.',
     'Use WASD to move and Space to jump. Press Space again in the air to double jump. The first level is The Sunken Conservatory. Look for the exit and try one interaction at a time.',
     'Puzzle-platformer',
+  ),
+  game(
+    'ultimate-sudoku',
+    'ultimate-sudoku-html5',
+    'Ultimate Sudoku',
+    'https://storage.ggemu.com/games/69d12c42984565e49ea7a6d1/game_cover.jpg',
+    'Complete a classic 9×9 Sudoku grid by working out which numbers fit each row, column, and box.',
+    'Choose a difficulty and select an empty square. Pick a number from 1 to 9. Use each number once in every row, column, and 3×3 box. Start with a row or box that is nearly complete.',
+    'Logic puzzle',
+  ),
+  game(
+    'sticker-book-puzzle',
+    'sticker-book-puzzle-html5',
+    'Sticker Book Puzzle',
+    'https://storage.ggemu.com/games/69d6da34ad2d3fc837cea4c4/game_cover.jpg',
+    'Fill a scene with colorful stickers by matching each sticker to its numbered outline.',
+    'Pick a sticker from the tray and find the outline with the same number. Drag the sticker into place, then repeat to complete the illustration.',
+    'Sticker puzzle',
   ),
 ]
 

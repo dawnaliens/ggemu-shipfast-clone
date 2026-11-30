@@ -36,6 +36,12 @@ export function getHomeFaqs(locale: Locale) {
   return homeFaqs[locale]
 }
 
+const gameDeviceAnswers = new Map([
+  ['ebb', 'Use a desktop or laptop browser with a keyboard. EBB uses WASD to move and Space to jump.'],
+  ['ultimate-sudoku', 'Use a desktop or mobile browser. Select a square and use the on-screen numbers to fill it.'],
+  ['sticker-book-puzzle', 'Use a desktop or mobile browser. Drag a sticker to its outline with a mouse or touch.'],
+])
+
 export function getGameDetailFaqs(game: PublicGame, locale: Locale) {
   const name = game.name?.trim() || 'this game'
   const platform = game.platform?.trim()
@@ -115,9 +121,7 @@ export function getGameDetailFaqs(game: PublicGame, locale: Locale) {
     },
     {
       question: `What devices can run ${name}?`,
-      answer: game.url_slug === 'ebb'
-        ? 'Use a desktop or laptop browser with a keyboard. EBB uses WASD to move and Space to jump.'
-        : `${name} is playable in a modern desktop browser.`,
+      answer: gameDeviceAnswers.get(game.url_slug ?? '') ?? `${name} is playable in a modern desktop browser.`,
     },
     ...(developer
       ? [

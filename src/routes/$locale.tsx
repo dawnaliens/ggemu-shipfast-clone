@@ -163,7 +163,7 @@ export const Route = createFileRoute('/$locale')({
     const meta = {
       title: 'Tiny Web Game | Play Browser Puzzle Games',
       description: siteDescription,
-      keywords: 'browser puzzle games, Minesweeper, EBB',
+      keywords: 'browser puzzle games, Minesweeper, EBB, Ultimate Sudoku, Sticker Book Puzzle',
     }
     const isTemplatePreview = Boolean(getSearchTemplate(match.search))
 

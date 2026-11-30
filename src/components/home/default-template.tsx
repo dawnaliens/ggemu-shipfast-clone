@@ -19,8 +19,8 @@ export function DefaultHomeTemplate(props: HomeTemplateProps) {
               Play Browser Puzzle Games
             </h1>
             <p className="mt-3 text-base leading-7 text-base-content/70 sm:text-lg">
-              Pick a quick game of Minesweeper or explore the water puzzles in EBB.
-              Both are free to play in your browser without a download or account.
+              Play free logic puzzles, sticker puzzles, and platformers in your browser.
+              No download or account needed.
             </p>
           </div>
 
@@ -43,7 +43,11 @@ export function DefaultHomeTemplate(props: HomeTemplateProps) {
           </p>
           <p>
             Pick EBB if you want to explore rooms and solve puzzles as you go. Use a keyboard
-            with WASD to move and Space to jump. Both game pages have a Play Now button and controls.
+            with WASD to move and Space to jump.
+          </p>
+          <p>
+            Try Ultimate Sudoku for a number puzzle, or use the numbered outlines to complete an
+            illustration in Sticker Book Puzzle.
           </p>
         </div>
       </section>
