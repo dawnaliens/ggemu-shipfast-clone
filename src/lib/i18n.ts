@@ -43,6 +43,9 @@ const gameDeviceAnswers = new Map([
   ['murdoku', 'Use a desktop or laptop browser. Use the mouse to mark squares as you work through the clues.'],
   ['pixeltris', 'Use a desktop or laptop browser with a keyboard. Use the arrow keys to move and rotate blocks.'],
   ['chess-traveler', 'Use a desktop or laptop browser. Click a piece, then click its destination on the board.'],
+  ['mowing-mazes', 'Use a desktop or laptop browser. Move the mower with the arrow keys or drag with the mouse.'],
+  ['onet-master', 'Use a desktop or laptop browser. Click one tile, then click its match.'],
+  ['duo-survival', 'Play on a desktop or laptop with a shared keyboard. One player uses WASD and the other uses the arrow keys.'],
 ])
 
 export function getGameDetailFaqs(game: PublicGame, locale: Locale) {

@@ -12,6 +12,7 @@ const game = (
   description: string,
   howToPlay: string,
   category: string,
+  players?: number,
 ): { id: string; embedUrl: string; metadata: PublicGame } => ({
   id,
   embedUrl: `https://ggemu.com/en/game/${upstreamSlug}?embed=1&theme=dark`,
@@ -25,6 +26,7 @@ const game = (
     languages: ['English'],
     platform: 'HTML5',
     platform_slug: 'html5',
+    players,
     play_online: 1,
   },
 })
@@ -92,6 +94,34 @@ export const launchCatalog = [
     'Play the Chess Traveler demo with Pip the pawn. Try chess puzzles, unusual house rules, and a match in Free Play.',
     'Choose Free Play from the demo menu to start a chess match. Select a piece and then its destination. Read the active house rules before you move, since they can change what happens after a capture.',
     'Chess puzzle',
+  ),
+  game(
+    'mowing-mazes',
+    'mowing-mazes-html5-2024',
+    'Mowing Mazes',
+    'https://storage.ggemu.com/games/6a12bf8dd101760466e09227/game_cover.jpg',
+    'Drive a mower through garden mazes and cut every patch of grass. Each move carries you all the way to the next wall.',
+    'The first load may take a moment. Use the arrow keys or drag with the mouse to move the mower. Plan where it will stop before choosing a direction, then work through the maze one patch at a time.',
+    'Maze puzzle',
+  ),
+  game(
+    'onet-master',
+    'onet-master-html5',
+    'Onet Master',
+    'https://storage.ggemu.com/games/69e01ed7b3f31da225dda726/game_cover.jpg',
+    'Match identical picture tiles and clear the board before the timer runs out.',
+    'Select two tiles with the same picture. To remove them, the path between them must be clear and can bend at most twice. Start with an adjacent pair or look for a match along the edge of the board.',
+    'Tile-matching puzzle',
+  ),
+  game(
+    'duo-survival',
+    'duo-survival-html5',
+    'Duo Survival',
+    'https://storage.ggemu.com/games/69d7a616ad2d3fc837ceaa96/game_cover.jpg',
+    'Share a keyboard with a friend and guide two survivors through rooms with switches, doors, and lifts.',
+    'Use A and D to move one survivor and the left and right arrow keys to move the other. Jump with W or Up and use S or Down for each survivor’s action. Keep one character on a switch while the other goes through the door.',
+    'Puzzle-platformer',
+    2,
   ),
 ]
 

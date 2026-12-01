@@ -19,7 +19,7 @@ export function DefaultHomeTemplate(props: HomeTemplateProps) {
               Play Browser Puzzle Games
             </h1>
             <p className="mt-3 text-base leading-7 text-base-content/70 sm:text-lg">
-              Play free logic puzzles, sticker puzzles, and platformers in your browser.
+              Play free browser puzzles, from logic and tile matching to mazes and platformers.
               No download or account needed.
             </p>
           </div>
