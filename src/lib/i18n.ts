@@ -40,6 +40,9 @@ const gameDeviceAnswers = new Map([
   ['ebb', 'Use a desktop or laptop browser with a keyboard. EBB uses WASD to move and Space to jump.'],
   ['ultimate-sudoku', 'Use a desktop or mobile browser. Select a square and use the on-screen numbers to fill it.'],
   ['sticker-book-puzzle', 'Use a desktop or mobile browser. Drag a sticker to its outline with a mouse or touch.'],
+  ['murdoku', 'Use a desktop or laptop browser. Use the mouse to mark squares as you work through the clues.'],
+  ['pixeltris', 'Use a desktop or laptop browser with a keyboard. Use the arrow keys to move and rotate blocks.'],
+  ['chess-traveler', 'Use a desktop or laptop browser. Click a piece, then click its destination on the board.'],
 ])
 
 export function getGameDetailFaqs(game: PublicGame, locale: Locale) {

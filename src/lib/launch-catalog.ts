@@ -66,6 +66,33 @@ export const launchCatalog = [
     'Pick a sticker from the tray and find the outline with the same number. Drag the sticker into place, then repeat to complete the illustration.',
     'Sticker puzzle',
   ),
+  game(
+    'murdoku',
+    'murdoku-html5-2026',
+    'MURDOKU',
+    'https://storage.ggemu.com/games/6a476087b56a702d9d264783/game_cover.jpg',
+    'Try the MURDOKU alpha, a murder mystery you solve by reading witness clues and placing suspects on a grid.',
+    'Start with a clue that leaves only one possible square for a suspect. Mark placements as you work through the clues, then use those placements to rule out squares for the other suspects.',
+    'Logic puzzle',
+  ),
+  game(
+    'pixeltris',
+    'pixeltris-html5-2026',
+    'PIXELTRIS',
+    'https://storage.ggemu.com/games/6a8eed178106d7ecbd514dfe/game_cover.jpg',
+    'Arrange falling blocks that break into sand. Connect a single color across the board to clear it.',
+    'Move and rotate each block before it lands. Watch where the sand settles, then try to connect a color from the left wall to the right wall. Keep some room at the top for the next piece.',
+    'Falling-block puzzle',
+  ),
+  game(
+    'chess-traveler',
+    'chess-traveler-pips-journey-html5',
+    'Chess Traveler: Pip’s Journey',
+    'https://storage.ggemu.com/games/6ad476f9f934821514dc23cf/game_cover.jpg',
+    'Play the Chess Traveler demo with Pip the pawn. Try chess puzzles, unusual house rules, and a match in Free Play.',
+    'Choose Free Play from the demo menu to start a chess match. Select a piece and then its destination. Read the active house rules before you move, since they can change what happens after a capture.',
+    'Chess puzzle',
+  ),
 ]
 
 export function findLaunchGame(id: string) {

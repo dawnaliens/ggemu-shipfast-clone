@@ -49,6 +49,10 @@ export function DefaultHomeTemplate(props: HomeTemplateProps) {
             Try Ultimate Sudoku for a number puzzle, or use the numbered outlines to complete an
             illustration in Sticker Book Puzzle.
           </p>
+          <p>
+            Read witness clues in the MURDOKU alpha, connect colors across the board in PIXELTRIS,
+            or try a match in the Chess Traveler demo.
+          </p>
         </div>
       </section>
     </>
