@@ -46,6 +46,9 @@ const gameDeviceAnswers = new Map([
   ['mowing-mazes', 'Use a desktop or laptop browser. Move the mower with the arrow keys or drag with the mouse.'],
   ['onet-master', 'Use a desktop or laptop browser. Click one tile, then click its match.'],
   ['duo-survival', 'Play on a desktop or laptop with a shared keyboard. One player uses WASD and the other uses the arrow keys.'],
+  ['kodingergoy', 'Use a desktop or laptop browser. Drag direction tiles into the code strip with the mouse.'],
+  ['find-star-14', 'Use a desktop or laptop browser. Click or drag shapes with the mouse to reveal the stars.'],
+  ['zooblocks', 'Use a desktop or laptop browser. Drag shapes from the tray with the mouse.'],
 ])
 
 export function getGameDetailFaqs(game: PublicGame, locale: Locale) {

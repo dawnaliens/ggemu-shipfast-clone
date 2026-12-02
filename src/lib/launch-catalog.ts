@@ -123,6 +123,33 @@ export const launchCatalog = [
     'Puzzle-platformer',
     2,
   ),
+  game(
+    'kodingergoy',
+    'kodingergoy-html5',
+    'Kodingergoy',
+    'https://storage.ggemu.com/games/69bc1506f8bfc155e8aec3ee/game_cover.jpg',
+    'Help Biip get home by programming the little robot to move through each course and charge its spaceship.',
+    'Drag direction tiles into the code strip, then press Play to run the sequence. Watch where Biip moves and reorder the tiles if the robot misses its goal.',
+    'Coding puzzle',
+  ),
+  game(
+    'find-star-14',
+    'find-star-14-html5',
+    'Find Star 14',
+    'https://storage.ggemu.com/games/69bc1338f8bfc155e8aec3b6/game_cover.jpg',
+    'Find hidden stars in Hoshisaga Monochromatic, a set of black-and-white puzzles by Nekogames.',
+    'Use the mouse to interact with shapes in the scene. Try dragging a piece and releasing it, then watch how it moves. Look for the star as the shapes change.',
+    'Hidden-object puzzle',
+  ),
+  game(
+    'zooblocks',
+    'zooblocks-html5',
+    'ZooBlocks',
+    'https://storage.ggemu.com/games/69b0a11ce1ef46df5c40b3bb/game_cover.jpg',
+    'Place shapes from a three-piece tray to clear lines and pop groups of matching animals.',
+    'Drag a shape onto empty squares. Fill a row or column to clear it, or connect at least three matching animals along their edges to make them pop.',
+    'Block puzzle',
+  ),
 ]
 
 export function findLaunchGame(id: string) {
