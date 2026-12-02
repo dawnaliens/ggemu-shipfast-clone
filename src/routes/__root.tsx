@@ -119,9 +119,9 @@ export const Route = createRootRoute({
         },
         {
           rel: 'icon',
-          href: '/logo.png',
-          sizes: '240x240',
-          type: 'image/png',
+          href: '/favicon.ico',
+          sizes: '16x16 32x32 48x48 64x64',
+          type: 'image/x-icon',
         },
         {
           rel: 'apple-touch-icon',
