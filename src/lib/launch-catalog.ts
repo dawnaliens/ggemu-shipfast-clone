@@ -150,6 +150,34 @@ export const launchCatalog = [
     'Drag a shape onto empty squares. Fill a row or column to clear it, or connect at least three matching animals along their edges to make them pop.',
     'Block puzzle',
   ),
+  game(
+    'chess-battle',
+    'chess-battle-html5',
+    'Chess Battle',
+    'https://storage.ggemu.com/games/6b10183e582feaacc7627908/game_cover.jpg',
+    'Play Gomoku, Reversi, or Battleship against the computer or share a device with a friend.',
+    'If the lobby opens in Chinese, use the globe icon to select English. Choose VS Computer, then select Gomoku. Click an empty intersection to place a stone and try to make a line of five before the computer does.',
+    'Board strategy',
+    2,
+  ),
+  game(
+    'american-mahjong',
+    'american-mahjong-html5',
+    'American Mahjong',
+    'https://storage.ggemu.com/games/6a2fe4f0b49eaf0ddec001c7/game_cover.jpg',
+    'Practice American mahjong at a four-seat table with three computer opponents.',
+    'Choose Play Bots and wait for the tiles to be dealt. In the first Charleston, select three tiles and click Pass to send them to the player on your right. Follow the on-screen prompts for the next pass.',
+    'Tile strategy',
+  ),
+  game(
+    'chaotic-spin',
+    'chaotic-spin-html5-2021',
+    'Chaotic Spin',
+    'https://img.gamemonetize.com/zabtlt5bfw8oyj9png8l9zj45jr8udwl/512x384.jpg',
+    'Keep a white ball moving around a circular track while collecting small white pieces and dodging obstacles.',
+    'Press the play triangle to start. Click the game area to reverse the ball’s direction around the ring. Time each reversal to avoid incoming obstacles and collect another white piece.',
+    'Timing puzzle',
+  ),
 ]
 
 export function findLaunchGame(id: string) {

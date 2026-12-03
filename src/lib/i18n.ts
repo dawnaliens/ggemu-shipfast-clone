@@ -49,6 +49,9 @@ const gameDeviceAnswers = new Map([
   ['kodingergoy', 'Use a desktop or laptop browser. Drag direction tiles into the code strip with the mouse.'],
   ['find-star-14', 'Use a desktop or laptop browser. Click or drag shapes with the mouse to reveal the stars.'],
   ['zooblocks', 'Use a desktop or laptop browser. Drag shapes from the tray with the mouse.'],
+  ['chess-battle', 'Use a desktop or laptop browser. Click an intersection to place a stone in Gomoku.'],
+  ['american-mahjong', 'Use a desktop or laptop browser. Click tiles to select them, then click Pass to confirm the exchange.'],
+  ['chaotic-spin', 'Use a desktop or laptop browser. Click the game area to reverse direction.'],
 ])
 
 export function getGameDetailFaqs(game: PublicGame, locale: Locale) {
