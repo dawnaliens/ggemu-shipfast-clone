@@ -56,6 +56,9 @@ const gameDeviceAnswers = new Map([
   ['choo-choo-world', 'Use a desktop or laptop browser. Click the toolbar to add track pieces and the play button to run the train.'],
   ['pool-battle', 'Use a desktop or laptop browser. Drag to aim and pull the power control with the mouse.'],
   ['tamaweb', 'Use a desktop or laptop browser. Click the handheld buttons and on-screen icons to care for your pet.'],
+  ['sport-battle', 'Use a desktop or laptop browser. In bowling, hold the ball with the mouse and flick forward to roll it.'],
+  ['watermelon-drop', 'Use a desktop or laptop browser. Position each piece with the mouse and release it into the cup.'],
+  ['simon-says', 'Use a desktop or laptop browser. Click commands with the mouse, then click Start to run them.'],
 ])
 
 export function getGameDetailFaqs(game: PublicGame, locale: Locale) {

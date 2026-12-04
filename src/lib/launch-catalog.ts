@@ -215,6 +215,34 @@ export const launchCatalog = [
     'Name your egg and wait for it to hatch. Click the left button below the screen to open the menu, then choose the fork and knife icon. Select food, choose milk, and click Eat to feed your new pet.',
     'Virtual pet simulation',
   ),
+  game(
+    'sport-battle',
+    'sport-battle-html5-2026',
+    'Sport Battle',
+    'https://storage.ggemu.com/games/6b108ec500db82a4dea62490/game_cover.jpg',
+    'Play bowling, curling, or darts against the computer or share a device with another player.',
+    'If the lobby opens in Chinese, use the globe icon to choose English. Select VS Computer, then Bowling. Hold the ball with the mouse, start behind the foul line, and flick it forward to roll it. Use the spin slider to adjust the curve.',
+    'Sports',
+    2,
+  ),
+  game(
+    'watermelon-drop',
+    'watermelon-drop-html5',
+    'Watermelon Drop',
+    'https://storage.ggemu.com/games/69d6c3a7ad2d3fc837cea44c/game_cover.jpg',
+    'Drop produce into a cup and merge matching pieces into larger ones before the pile overflows.',
+    'Move the mouse to line up the item over the cup, then press and release to drop it. Put two identical pieces close enough to touch and merge. Check the Next preview to decide where to leave room.',
+    'Merge puzzle',
+  ),
+  game(
+    'simon-says',
+    'simon-says-html5',
+    'Simon Says',
+    'https://storage.ggemu.com/games/69bce09bf8bfc155e8aec597/game_cover.jpg',
+    'Guide a character across suspended blocks by building a short list of commands that repeats until the character reaches the green goal or falls.',
+    'Choose Begin Cycle. In the first puzzle, click Forward in Available Commands and then click Start to run the loop. Later levels limit how many commands you can use, so look for a short pattern that repeats along the route.',
+    'Coding puzzle',
+  ),
 ]
 
 export function findLaunchGame(id: string) {
