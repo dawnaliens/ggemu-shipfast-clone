@@ -52,6 +52,10 @@ const gameDeviceAnswers = new Map([
   ['chess-battle', 'Use a desktop or laptop browser. Click an intersection to place a stone in Gomoku.'],
   ['american-mahjong', 'Use a desktop or laptop browser. Click tiles to select them, then click Pass to confirm the exchange.'],
   ['chaotic-spin', 'Use a desktop or laptop browser. Click the game area to reverse direction.'],
+  ['sweet-world', 'Use a desktop or laptop browser. Drag one candy onto a neighboring square with the mouse.'],
+  ['choo-choo-world', 'Use a desktop or laptop browser. Click the toolbar to add track pieces and the play button to run the train.'],
+  ['pool-battle', 'Use a desktop or laptop browser. Drag to aim and pull the power control with the mouse.'],
+  ['tamaweb', 'Use a desktop or laptop browser. Click the handheld buttons and on-screen icons to care for your pet.'],
 ])
 
 export function getGameDetailFaqs(game: PublicGame, locale: Locale) {

@@ -178,6 +178,43 @@ export const launchCatalog = [
     'Press the play triangle to start. Click the game area to reverse the ball’s direction around the ring. Time each reversal to avoid incoming obstacles and collect another white piece.',
     'Timing puzzle',
   ),
+  game(
+    'sweet-world',
+    'sweet-world-html5-2012',
+    'Sweet World',
+    'https://storage.ggemu.com/games/69d58f2297f5d82372a1d574/game_cover.jpg',
+    'Swap candies to make matches and collect the sweets shown in each level’s goal.',
+    'Press the play button, then check the goal before starting the level. Drag a candy onto a neighboring square to make a row or column of three matching candies. In Level 1, collect ten green candies within twenty moves.',
+    'Match-3 puzzle',
+  ),
+  game(
+    'choo-choo-world',
+    'choo-choo-world-html5-2017',
+    'Choo Choo World',
+    'https://storage.ggemu.com/games/69c118420a512b57609fab7d/game_cover.jpg',
+    'Build a wooden railway in a 3D landscape and send a toy train along your track.',
+    'Choose Start Building and follow the guide to open the editor. Use the toolbar in the lower left to extend the starter route. Choose a length under the straight-track icon to add a piece, then press the orange play button on the right to run the train.',
+    'Building game',
+  ),
+  game(
+    'pool-battle',
+    'pool-battle-html5',
+    'Pool Battle',
+    'https://storage.ggemu.com/games/6b10044a582feaacc7607b15/game_cover.jpg',
+    'Play 8-ball, 9-ball, or snooker against the computer or share the table in local two-player mode.',
+    'If the lobby opens in Chinese, select English from the globe menu. Choose VS Computer and 8-Ball for a solo match. Drag on the table to aim, then pull down and release the power control on the right to shoot.',
+    'Cue sports',
+    2,
+  ),
+  game(
+    'tamaweb',
+    'tamaweb-html5-2026',
+    'Tamaweb',
+    'https://storage.ggemu.com/games/6a53263fe22f7186d2f0af9f/game_cover.jpg',
+    'Hatch a pixel-art pet and care for it using the menus on a virtual handheld toy.',
+    'Name your egg and wait for it to hatch. Click the left button below the screen to open the menu, then choose the fork and knife icon. Select food, choose milk, and click Eat to feed your new pet.',
+    'Virtual pet simulation',
+  ),
 ]
 
 export function findLaunchGame(id: string) {
