@@ -163,7 +163,7 @@ export const Route = createFileRoute('/$locale')({
     const meta = {
       title: 'Tiny Web Game | Play Browser Puzzle Games',
       description: siteDescription,
-      keywords: 'browser puzzle games, Minesweeper, EBB, Ultimate Sudoku, Sticker Book Puzzle, MURDOKU, PIXELTRIS, Chess Traveler, Mowing Mazes, Onet Master, Duo Survival, Kodingergoy, Find Star 14, ZooBlocks, Chess Battle, American Mahjong, Chaotic Spin, Sweet World, Choo Choo World, Pool Battle, Tamaweb, Sport Battle, Watermelon Drop, Simon Says',
+      keywords: 'browser puzzle games, Minesweeper, EBB, Ultimate Sudoku, Sticker Book Puzzle, MURDOKU, PIXELTRIS, Chess Traveler, Mowing Mazes, Onet Master, Duo Survival, Kodingergoy, Find Star 14, ZooBlocks, Chess Battle, American Mahjong, Chaotic Spin, Sweet World, Choo Choo World, Pool Battle, Tamaweb, Sport Battle, Watermelon Drop, Simon Says, FLOWLINE, Firewood Splitting Simulator, HER TREES: First Puzzle, Cat Survivors, Doodle God',
     }
     const isTemplatePreview = Boolean(getSearchTemplate(match.search))
 

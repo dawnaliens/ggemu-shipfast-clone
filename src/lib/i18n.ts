@@ -59,6 +59,11 @@ const gameDeviceAnswers = new Map([
   ['sport-battle', 'Use a desktop or laptop browser. In bowling, hold the ball with the mouse and flick forward to roll it.'],
   ['watermelon-drop', 'Use a desktop or laptop browser. Position each piece with the mouse and release it into the cup.'],
   ['simon-says', 'Use a desktop or laptop browser. Click commands with the mouse, then click Start to run them.'],
+  ['flowline', 'Use a desktop or laptop browser with a keyboard. Press A and D or the left and right arrow keys to turn.'],
+  ['firewood-splitting-simulator', 'Use a desktop or laptop browser. Drag with the mouse to rotate the view, then click the wood to split it.'],
+  ['her-trees-first-puzzle', 'Use a desktop or laptop browser. Drag objects and click letters with the mouse.'],
+  ['cat-survivors', 'Use a desktop or laptop browser with WASD. The game also shows touch controls for movement.'],
+  ['doodle-god', 'Use a desktop or laptop browser. Click the element groups and cards in the book with the mouse.'],
 ])
 
 export function getGameDetailFaqs(game: PublicGame, locale: Locale) {
