@@ -64,6 +64,11 @@ const gameDeviceAnswers = new Map([
   ['her-trees-first-puzzle', 'Use a desktop or laptop browser. Drag objects and click letters with the mouse.'],
   ['cat-survivors', 'Use a desktop or laptop browser with WASD. The game also shows touch controls for movement.'],
   ['doodle-god', 'Use a desktop or laptop browser. Click the element groups and cards in the book with the mouse.'],
+  ['micro-waver', 'Use a desktop or laptop browser. Click and hold the mouse button to jump.'],
+  ['cyber-snake', 'Use a desktop or laptop browser with W, A, S, and D to turn the snake.'],
+  ['find-star-15', 'Use a desktop or laptop browser with a mouse to click and drag objects in the scenes.'],
+  ['happy-glass', 'Use a desktop or laptop browser. Drag the mouse to draw a line for the water.'],
+  ['foosball-2018', 'Use a desktop or laptop browser with a mouse. Move it to slide the rods and use the left or right button to kick.'],
 ])
 
 export function getGameDetailFaqs(game: PublicGame, locale: Locale) {
