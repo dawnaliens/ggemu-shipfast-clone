@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
+import type { ReactNode } from 'react'
 
 import { SiteLayout } from '#/components/site-layout'
 import { normalizeLocale } from '#/lib/i18n'
@@ -11,7 +12,19 @@ const privacySections = [
   },
   {
     title: 'Hosting and analytics',
-    body: 'Cloudflare processes connection information to serve and protect the site. Tiny Web Game uses PVUV to measure visits.',
+    body: (
+      <>
+        Cloudflare processes connection information to serve and protect the site.
+        Tiny Web Game uses PVUV and Google Analytics 4 to understand how people
+        find and use the site. Google Analytics may use cookies and collect
+        information such as pages visited, site interactions, referral sources,
+        and browser and device details.{' '}
+        <a className="link" href="https://policies.google.com/technologies/partner-sites">
+          How Google uses this information
+        </a>
+        .
+      </>
+    ),
   },
   {
     title: 'Recently played',
@@ -57,7 +70,7 @@ function LegalPage({
   title,
 }: {
   intro: string
-  sections: Array<{ title: string; body: string }>
+  sections: Array<{ title: string; body: ReactNode }>
   title: string
 }) {
   return (

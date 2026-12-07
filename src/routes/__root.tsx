@@ -238,7 +238,7 @@ function getMaintenanceMessages(locale: string) {
 function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
   const pathname = useRouterState({ select: (state) => state.location.pathname })
   const origin = Route.useLoaderData()
-  const trackProduction = origin && new URL(origin).hostname === productionHost
+  const trackProduction = Boolean(origin && new URL(origin).hostname === productionHost)
 
   return (
     <html lang={getDocumentLang(pathname)}>
@@ -259,7 +259,7 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
             __html: `window.__SITE_CONFIG__=${serializeSiteConfig()}`,
           }}
         />
-        <ThirdPartyScripts pathname={pathname} />
+        <ThirdPartyScripts pathname={pathname} trackAnalytics={trackProduction} />
         {trackProduction && siteConfig.PVUV_SITE_ID ? (
           <script
             defer

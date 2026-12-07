@@ -1,9 +1,12 @@
 import { siteConfig } from '#/lib/site-config'
 
-export function ThirdPartyScripts({ pathname }: Readonly<{ pathname: string }>) {
+export function ThirdPartyScripts({
+  pathname,
+  trackAnalytics,
+}: Readonly<{ pathname: string; trackAnalytics: boolean }>) {
   return (
     <>
-      <GoogleAnalytics />
+      {trackAnalytics ? <GoogleAnalytics /> : null}
       <GoogleAdsense disabled={isGamePlayPath(pathname)} />
     </>
   )

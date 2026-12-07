@@ -2,6 +2,9 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "tinywebgame-shipfast",
   "keep_vars": true,
+  "vars": {
+    "GOOGLE_ANALYTICS_ID": "G-22QJ3TZKKM"
+  },
   "compatibility_date": "2026-07-01",
   "compatibility_flags": ["nodejs_compat"],
   "main": "@tanstack/react-start/server-entry"
