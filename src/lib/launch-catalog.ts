@@ -333,6 +333,34 @@ export const launchCatalog = [
     'Choose a team, wait for an opponent to be selected, and choose a side. Move the mouse up and down to slide your rods. Left-click to kick forward and right-click to kick backward. Line up a player with the ball before you kick.',
     'Table soccer',
   ),
+  game(
+    'kartboard',
+    'kartboard-html5-2026',
+    'Kartboard',
+    'https://storage.ggemu.com/games/6afc4526ffd53b8047e40deb/game_cover.jpg',
+    'Race through cardboard dioramas with traps, portals, and a built-in track editor.',
+    'Choose Race, then 1 Player and Single Race. Pick a track, difficulty, and kart. Drive with WASD or the arrow keys. Try Desk GP first and watch where each portal sends you before using it in a close race.',
+    'Kart racing',
+    2,
+  ),
+  game(
+    'doodle-shooter',
+    'doodle-shooter-html5-2020',
+    'Doodle Shooter',
+    'https://storage.ggemu.com/games/6aa29bcb64657789b9a9987b/game_cover.jpg',
+    'Guide a sketchbook spaceship through waves of enemies in a vertical scrolling arcade game.',
+    'Move the ship with the mouse as it fires automatically. Pick up weapon upgrades when you have a clear route. Stay near the bottom of the play area when enemy fire gets crowded so you have time to spot gaps.',
+    'Arcade shooter',
+  ),
+  game(
+    'smash-badminton',
+    'smash-badminton-html5-2018',
+    'Smash Badminton',
+    'https://storage.ggemu.com/games/6a12b8e0d101760466e0709d/game_cover.jpg',
+    'Play singles badminton and place returns into open space on the other side of the net.',
+    'Use WASD or the arrow keys on a keyboard, or swipe to hit on a touch screen. Move toward the shuttle early so you have room for your return. Aim away from your opponent when they move up to the net.',
+    'Badminton',
+  ),
 ]
 
 export function findLaunchGame(id: string) {

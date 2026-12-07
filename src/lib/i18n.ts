@@ -69,6 +69,9 @@ const gameDeviceAnswers = new Map([
   ['find-star-15', 'Use a desktop or laptop browser with a mouse to click and drag objects in the scenes.'],
   ['happy-glass', 'Use a desktop or laptop browser. Drag the mouse to draw a line for the water.'],
   ['foosball-2018', 'Use a desktop or laptop browser with a mouse. Move it to slide the rods and use the left or right button to kick.'],
+  ['kartboard', 'Use a desktop or laptop browser with WebGPU or WebGL 2. Drive with WASD or the arrow keys.'],
+  ['doodle-shooter', 'Use a desktop or laptop browser and move the ship with the mouse.'],
+  ['smash-badminton', 'Use WASD or the arrow keys in a desktop browser. On a touch screen, swipe to hit.'],
 ])
 
 export function getGameDetailFaqs(game: PublicGame, locale: Locale) {
