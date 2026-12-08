@@ -72,6 +72,9 @@ const gameDeviceAnswers = new Map([
   ['kartboard', 'Use a desktop or laptop browser with WebGPU or WebGL 2. Drive with WASD or the arrow keys.'],
   ['doodle-shooter', 'Use a desktop or laptop browser and move the ship with the mouse.'],
   ['smash-badminton', 'Use WASD or the arrow keys in a desktop browser. On a touch screen, swipe to hit.'],
+  ['ride-tales', 'Use a desktop browser with a keyboard. Follow the driving controls shown for your vehicle.'],
+  ['kings-gambit', 'Use a desktop or laptop browser. Click a piece and then a highlighted square to move it.'],
+  ['decor-life', 'Use a desktop or laptop browser. Drag items with the mouse to pack them or arrange the room.'],
 ])
 
 export function getGameDetailFaqs(game: PublicGame, locale: Locale) {

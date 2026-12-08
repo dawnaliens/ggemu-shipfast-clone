@@ -361,6 +361,34 @@ export const launchCatalog = [
     'Use WASD or the arrow keys on a keyboard, or swipe to hit on a touch screen. Move toward the shuttle early so you have room for your return. Aim away from your opponent when they move up to the net.',
     'Badminton',
   ),
+  game(
+    'ride-tales',
+    'ride-tales-html5-2026',
+    'Ride Tales',
+    'https://storage.ggemu.com/games/6adde476efdb9d2d201886b6/game_cover.jpg',
+    'Explore an open driving area or take on races, missions, and driving challenges.',
+    'Choose One Player. Start with Free Ride to learn how your vehicle steers and brakes, or pick a race or challenge from the menu. Follow the on-screen controls for the vehicle you choose.',
+    'Driving game',
+  ),
+  game(
+    'kings-gambit',
+    'kings-gambit-medieval-3d-chess-html5-2021',
+    'King’s Gambit: Medieval 3D Chess',
+    'https://storage.ggemu.com/games/6a7172780b4346a8d755ac8a/game_cover.jpg',
+    'Play a standard game of chess with animated pieces on a medieval 3D board.',
+    'Play against the computer or share the board with a friend. Select a piece to see its legal moves, then select a destination square. Develop your knights and bishops early so they can help control the center.',
+    'Chess',
+    2,
+  ),
+  game(
+    'decor-life',
+    'decor-life-home-design-game-html5',
+    'Decor Life: Home Design Game',
+    'https://storage.ggemu.com/games/69ddc5dd007d3c81c196d91b/game_cover.jpg',
+    'Sort, unpack, and arrange furniture and everyday objects as you redecorate rooms.',
+    'Sort the old room’s belongings into boxes, then choose a look for the room. Open the new boxes and drag furniture and decorations into place. Move the larger pieces first to make space for smaller items.',
+    'Room decoration',
+  ),
 ]
 
 export function findLaunchGame(id: string) {
