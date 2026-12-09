@@ -75,6 +75,9 @@ const gameDeviceAnswers = new Map([
   ['ride-tales', 'Use a desktop browser with a keyboard. Follow the driving controls shown for your vehicle.'],
   ['kings-gambit', 'Use a desktop or laptop browser. Click a piece and then a highlighted square to move it.'],
   ['decor-life', 'Use a desktop or laptop browser. Drag items with the mouse to pack them or arrange the room.'],
+  ['cut-the-rope-time-travel', 'Use a desktop browser with a mouse. Drag across a rope to cut it.'],
+  ['level-devil', 'Use a desktop or laptop browser with a keyboard. Move with A and D or the arrow keys and jump with W, Up, or Space.'],
+  ['catrobot-idle-td-battle-cat', 'Use a desktop browser and aim with the mouse. On a touch screen, tap and drag to aim and shoot.'],
 ])
 
 export function getGameDetailFaqs(game: PublicGame, locale: Locale) {

@@ -389,6 +389,33 @@ export const launchCatalog = [
     'Sort the old room’s belongings into boxes, then choose a look for the room. Open the new boxes and drag furniture and decorations into place. Move the larger pieces first to make space for smaller items.',
     'Room decoration',
   ),
+  game(
+    'cut-the-rope-time-travel',
+    'cut-the-rope-time-travel-html5-2013',
+    'Cut the Rope: Time Travel',
+    'https://storage.ggemu.com/games/6a11d36cd101760466de82bb/game_cover.jpg',
+    'Solve physics puzzles to feed candy to Om Nom and his ancestors in different eras.',
+    'Drag across a rope to cut it. Watch how the candy swings before cutting the next rope, and plan a route to both characters. Try to collect the stars along the way.',
+    'Physics puzzle',
+  ),
+  game(
+    'level-devil',
+    'level-devil-html5-2015',
+    'Level Devil',
+    'https://storage.ggemu.com/games/6999afc5918c0efd7fd062bd/game_cover.jpg',
+    'Reach the exit in short platforming levels where floors and hazards can change as you approach.',
+    'Move with A and D or the left and right arrow keys. Jump with W, Up, or Space. If a floor opens or a spike moves, remember what triggered it and change your timing on the next attempt.',
+    'Precision platformer',
+  ),
+  game(
+    'catrobot-idle-td-battle-cat',
+    'catrobot-idle-td-battle-cat-html5-2022',
+    'CatRobot Idle TD Battle Cat',
+    'https://img.gamemonetize.com/5n507tqq2ohi9fa4mceehcjo35iv5miv/512x384.jpg',
+    'Defend a tower with warrior cats and upgrade your defenses between waves.',
+    'Aim with the mouse and left-click to fire arrows. Stop enemies before they reach the tower. Spend your rewards on upgrades that help you deal with the enemies that came closest.',
+    'Tower defense',
+  ),
 ]
 
 export function findLaunchGame(id: string) {
