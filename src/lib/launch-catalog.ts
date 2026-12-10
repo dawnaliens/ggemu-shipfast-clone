@@ -416,6 +416,33 @@ export const launchCatalog = [
     'Aim with the mouse and left-click to fire arrows. Stop enemies before they reach the tower. Spend your rewards on upgrades that help you deal with the enemies that came closest.',
     'Tower defense',
   ),
+  game(
+    'battle-nint3d',
+    'battle-nint3d-html5-2026',
+    'Battle Nint3D',
+    'https://storage.ggemu.com/games/6ae427b007d1e985a6d91cfe/game_cover.jpg',
+    'Build a deck of fighters and deploy them across two lanes to defend your towers and take the crown.',
+    'Choose a fighter card and deploy it into a lane. Watch which lane your opponent is pushing before using another card. Keep a fighter in reserve so you can respond when the other lane comes under pressure.',
+    'Lane strategy',
+  ),
+  game(
+    'colorturntable',
+    'colorturntable-html5-2021',
+    'ColorTurntable',
+    'https://img.gamemonetize.com/9f2npv6tegdd3jl8w1fwu76hks9o1cwb/512x384.jpg',
+    'Rotate a color wheel to match incoming pieces in a quick reflex puzzle.',
+    'Click to rotate the wheel. Watch the color of the approaching piece and line it up with the matching section before it reaches the wheel. Check the next color as soon as each piece lands.',
+    'Color-matching puzzle',
+  ),
+  game(
+    'sephora-pinball',
+    'sephora-pinball-html5',
+    'SEPHORA Pinball',
+    'https://storage.ggemu.com/games/69c1313b0a512b57609facb9/game_cover.jpg',
+    'Play a cosmetics-themed pinball table and score by sending the ball into bumpers and targets.',
+    'Launch the ball, then use the left and right flippers to keep it in play. Wait until the ball is close to a flipper before hitting it. Try to send it back toward the upper part of the table to reach more targets.',
+    'Pinball',
+  ),
 ]
 
 export function findLaunchGame(id: string) {

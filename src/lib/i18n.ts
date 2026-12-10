@@ -78,6 +78,9 @@ const gameDeviceAnswers = new Map([
   ['cut-the-rope-time-travel', 'Use a desktop browser with a mouse. Drag across a rope to cut it.'],
   ['level-devil', 'Use a desktop or laptop browser with a keyboard. Move with A and D or the arrow keys and jump with W, Up, or Space.'],
   ['catrobot-idle-td-battle-cat', 'Use a desktop browser and aim with the mouse. On a touch screen, tap and drag to aim and shoot.'],
+  ['battle-nint3d', 'Use a desktop browser with a mouse to select cards and deploy fighters.'],
+  ['colorturntable', 'Use a desktop or laptop browser. Click with the mouse to rotate the wheel.'],
+  ['sephora-pinball', 'Use a modern browser and follow the on-screen prompts for the flippers and ball launcher.'],
 ])
 
 export function getGameDetailFaqs(game: PublicGame, locale: Locale) {
