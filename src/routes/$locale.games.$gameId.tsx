@@ -3,18 +3,18 @@ import {
   Link,
   Outlet,
   createFileRoute,
-  redirect,
   useRouterState,
 } from '@tanstack/react-router'
-import QRCode from 'qrcode'
 import { useEffect, useRef, useState } from 'react'
 
+import { AppIcon } from '#/components/app-icon'
 import {
   GameCardPreviewVideo,
   gameCardPreviewHandlers,
 } from '#/components/game-card-preview'
 import { SiteLayout } from '#/components/site-layout'
 import { saveRecentPlayedGame } from '#/components/home/recent-played-games'
+import { getGameGuide } from '#/lib/game-guides'
 import {
   getGameDetailPageData,
   getRelatedGamePageData,
@@ -27,23 +27,13 @@ import {
   getI18n,
   normalizeLocale,
 } from '#/lib/i18n'
+import { getTopicCategoryForGame } from '#/lib/launch-catalog'
+import { siteConfig } from '#/lib/site-config'
 
 export const Route = createFileRoute('/$locale/games/$gameId')({
-  beforeLoad: ({ location, params }) => {
-    if (
-      location.pathname.endsWith('/play') ||
-      location.pathname.endsWith('/download') ||
-      !location.searchStr
-    ) {
-      return
-    }
-
-    throw redirect({
-      params,
-      replace: true,
-      to: '/$locale/games/$gameId',
-    })
-  },
+  headers: () => ({
+    'Cache-Control': 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400',
+  }),
   loader: async ({ params }) => {
     const detail = await getGameDetailPageData({
       data: { id: params.gameId, locale: normalizeLocale(params.locale) },
@@ -61,8 +51,9 @@ export const Route = createFileRoute('/$locale/games/$gameId')({
       }),
     }
   },
-  head: ({ loaderData, params }) => {
-    if (!loaderData) {
+  head: ({ loaderData, match, matches, params }) => {
+    // Prevent child routes like /play from inheriting game detail canonical and JSON-LD
+    if (!loaderData || matches.at(-1)?.routeId !== match.routeId) {
       return {}
     }
 
@@ -72,7 +63,6 @@ export const Route = createFileRoute('/$locale/games/$gameId')({
     const image = game.game_cover
     const imageAlt = `${game.name} game cover`
     const faqItems = getGameDetailFaqs(game, locale)
-    const playPath = buildGamePlayPath(params.gameId)
     const structuredData = buildGameStructuredData({
       canonicalUrl,
       faqItems,
@@ -82,21 +72,10 @@ export const Route = createFileRoute('/$locale/games/$gameId')({
     })
 
     return {
-      links: [
-        { rel: 'canonical', href: canonicalUrl },
-        {
-          rel: 'manifest',
-          href: buildGameManifestHref({
-            description: seo.description,
-            name: game.name,
-            startUrl: playPath,
-          }),
-        },
-      ],
+      links: [{ rel: 'canonical', href: canonicalUrl }],
       meta: [
         { title: seo.title },
         { name: 'description', content: seo.description },
-        { name: 'keywords', content: seo.keywords },
         { property: 'og:title', content: seo.title },
         { property: 'og:description', content: seo.description },
         { property: 'og:type', content: 'website' },
@@ -151,24 +130,6 @@ function buildGamePlayPath(gameId: string) {
   return `/games/${encodeURIComponent(gameId)}/play`
 }
 
-function buildGameManifestHref({
-  description,
-  name,
-  startUrl,
-}: {
-  description: string
-  name?: string
-  startUrl: string
-}) {
-  const params = new URLSearchParams({
-    description,
-    name: name?.trim() || 'GGEMU',
-    start_url: startUrl,
-  })
-
-  return `/manifest.webmanifest?${params.toString()}`
-}
-
 function toOpenGraphLocale(locale: Locale) {
   if (locale === 'zh-CN') {
     return 'zh_CN'
@@ -185,7 +146,6 @@ function buildGameStructuredData({
   canonicalUrl,
   faqItems,
   game,
-  locale,
   seo,
 }: {
   canonicalUrl: string
@@ -195,19 +155,29 @@ function buildGameStructuredData({
   seo: ReturnType<typeof buildGameDetailSeo>
 }) {
   const homeUrl = new URL('/', canonicalUrl).toString()
+  const topicCategory = getTopicCategoryForGame(game)
+  const categoryUrl = new URL(`/category/${topicCategory.slug}`, canonicalUrl).toString()
   const gameSchema = {
-    '@context': 'https://schema.org',
     '@type': 'VideoGame',
     '@id': `${canonicalUrl}#game`,
     name: game.name,
     description: seo.description,
     url: canonicalUrl,
     image: game.game_cover,
-    gamePlatform: game.platform,
+    gamePlatform: ['Web Browser', game.platform || 'HTML5'],
+    operatingSystem: 'Any (Web Browser)',
     applicationCategory: 'Game',
+    playMode: (game.players ?? 1) > 1 ? ['SinglePlayer', 'MultiPlayer'] : 'SinglePlayer',
     genre: game.categories,
-    inLanguage: game.languages,
-    numberOfPlayers: game.players,
+    inLanguage: 'en',
+    isAccessibleForFree: true,
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+      availability: 'https://schema.org/InStock',
+      url: canonicalUrl,
+    },
     publisher: game.developer
       ? {
           '@type': 'Organization',
@@ -216,26 +186,32 @@ function buildGameStructuredData({
       : undefined,
   }
   const breadcrumbSchema = {
-    '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
+    '@id': `${canonicalUrl}#breadcrumb`,
     itemListElement: [
       {
         '@type': 'ListItem',
         position: 1,
-        name: getI18n(locale).detail.home,
+        name: 'Browser Games',
         item: homeUrl,
       },
       {
         '@type': 'ListItem',
         position: 2,
+        name: topicCategory.name,
+        item: categoryUrl,
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
         name: game.name,
         item: canonicalUrl,
       },
     ],
   }
   const faqSchema = {
-    '@context': 'https://schema.org',
     '@type': 'FAQPage',
+    '@id': `${canonicalUrl}#faq`,
     mainEntity: faqItems.map((item) => ({
       '@type': 'Question',
       name: item.question,
@@ -246,7 +222,10 @@ function buildGameStructuredData({
     })),
   }
 
-  return [removeEmptySchemaValues(gameSchema), breadcrumbSchema, faqSchema]
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [removeEmptySchemaValues(gameSchema), breadcrumbSchema, faqSchema],
+  }
 }
 
 function removeEmptySchemaValues<T extends Record<string, unknown>>(schema: T) {
@@ -270,6 +249,8 @@ function LocalizedGameDetailPage() {
   const categories = game.categories ?? []
   const languages = game.languages ?? []
   const faqItems = getGameDetailFaqs(game, lang)
+  const guide = getGameGuide(game.url_slug ?? gameId)
+  const topicCategory = getTopicCategoryForGame(game)
   const playPath = buildGamePlayPath(gameId)
 
   if (pathname.endsWith('/play') || pathname.endsWith('/download')) {
@@ -281,18 +262,26 @@ function LocalizedGameDetailPage() {
       <div className="bg-base-100">
         <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-4 sm:px-6 sm:py-8 lg:px-8">
           <section>
-            <div className="breadcrumbs text-sm">
+            <nav aria-label="Breadcrumb" className="breadcrumbs text-sm">
               <ul className="min-w-0">
                 <li>
-                  <Link to="/">
-                    {t.home}
+                  <Link params={{ locale: lang }} to="/$locale">
+                    Browser Games
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    params={{ locale: lang, slug: topicCategory.slug }}
+                    to="/$locale/category/$slug"
+                  >
+                    {topicCategory.shortName}
                   </Link>
                 </li>
                 <li className="min-w-0">
-                  <span className="block max-w-[min(70vw,32rem)] truncate">{game.name}</span>
+                  <span className="block max-w-[min(60vw,28rem)] truncate">{game.name}</span>
                 </li>
               </ul>
-            </div>
+            </nav>
           </section>
 
           <section className="grid gap-4 lg:grid-cols-[minmax(320px,440px)_1fr] lg:gap-8">
@@ -304,7 +293,10 @@ function LocalizedGameDetailPage() {
                 <img
                   alt={game.name ?? 'Game cover'}
                   className="h-full w-full object-cover"
+                  fetchPriority="high"
+                  height={384}
                   src={game.game_cover}
+                  width={512}
                 />
               ) : (
                 <div className="flex h-full items-center justify-center bg-base-300 text-base-content/40">
@@ -318,21 +310,21 @@ function LocalizedGameDetailPage() {
               <div>
                 <div className="mb-2 flex flex-wrap gap-2 sm:mb-3">
                   <span className="badge badge-sm badge-success badge-outline gap-1 sm:badge-md">
-                    <i className="ri-global-line" />
+                    <AppIcon className="h-3.5 w-3.5" name="global" />
                     {t.browserReady}
                   </span>
                   <span className="badge badge-sm badge-primary badge-outline gap-1 sm:badge-md">
-                    <i className="ri-download-cloud-2-line" />
+                    <AppIcon className="h-3.5 w-3.5" name="download-cloud" />
                     {t.noDownload}
                   </span>
                   {game.platform ? (
                     <span className="badge badge-sm badge-primary max-w-full gap-1 sm:badge-md">
-                      <i className="ri-gamepad-line" />
+                      <AppIcon className="h-3.5 w-3.5" name="gamepad" />
                       <span className="truncate">{game.platform}</span>
                     </span>
                   ) : null}
                 </div>
-                <h1 className="max-w-4xl truncate text-2xl font-semibold leading-tight sm:text-4xl">
+                <h1 className="max-w-4xl text-2xl font-semibold leading-tight sm:text-4xl">
                   {game.name}
                 </h1>
                 {game.description ? (
@@ -349,10 +341,10 @@ function LocalizedGameDetailPage() {
                   data-pvuv-game={gameId}
                   href={playPath}
                   onClick={() => saveRecentPlayedGame(game, gameId)}
-                  rel="noreferrer"
+                  rel="nofollow noopener noreferrer"
                   target="_blank"
                 >
-                  <i className="ri-play-fill text-xl" />
+                  <AppIcon className="h-5 w-5" filled name="play" />
                   {t.play}
                 </a>
                 <div className="grid grid-cols-2 gap-3 sm:contents">
@@ -379,18 +371,37 @@ function LocalizedGameDetailPage() {
 
           <section className="grid gap-6 lg:grid-cols-[1fr_340px]">
             <div className="flex flex-col gap-6">
+              {guide ? (
+                <section className="rounded-box border border-base-300 bg-base-100 p-6 shadow-sm">
+                  <h2 className="flex items-center gap-2 text-xl font-semibold">
+                    <AppIcon className="h-5 w-5 text-primary" name="info" />
+                    About {game.name}
+                  </h2>
+                  <p className="mt-4 leading-7 text-base-content/75">{guide.overview}</p>
+                  <p className="mt-3 text-sm leading-6 text-base-content/65">
+                    <strong className="font-semibold text-base-content">Best for:</strong>{' '}
+                    {guide.bestFor}
+                  </p>
+                </section>
+              ) : null}
+
               <KeywordPanel title={t.keywords} value={game.keywords} />
-              <ContentPanel title={t.howToPlay} value={game.how_to_play} />
-              <FaqSection items={faqItems} title={t.faq} />
-              <Await promise={relatedGamesPromise} fallback={<RelatedGamesFallback title={t.relatedGames} />}>
+              <ContentPanel
+                tips={guide?.tips}
+                title={`${t.howToPlay} ${game.name ?? ''}`.trim()}
+                value={game.how_to_play}
+              />
+              <FaqSection items={faqItems} title={`${game.name ?? ''} ${t.faq}`.trim()} />
+              <Await promise={relatedGamesPromise} fallback={<RelatedGamesFallback title={`More ${topicCategory.name}`} />}>
                 {(related) => (
                   <RelatedGameSection
+                    categorySlug={topicCategory.slug}
                     games={getRelatedGames(
                       related.relatedByCategory,
                       related.relatedByDeveloper,
                     )}
                     lang={lang}
-                    title={t.relatedGames}
+                    title={`More ${topicCategory.name}`}
                   />
                 )}
               </Await>
@@ -400,14 +411,38 @@ function LocalizedGameDetailPage() {
               <section className="rounded-box border border-base-300 bg-base-100 p-5 shadow-sm">
                 <h2 className="text-lg font-semibold">{t.details}</h2>
                 <dl className="mt-4 grid gap-3 text-sm">
-                  <Fact icon="ri-gamepad-line" label={t.platform} value={game.platform} />
-                  <Fact icon="ri-building-2-line" label={t.developer} value={game.developer} />
-                  <Fact icon="ri-calendar-line" label={t.released} value={game.released_year} />
-                  <Fact icon="ri-user-line" label={t.players} value={String(game.players ?? 1)} />
+                  <Fact icon="gamepad" label={t.platform} value={game.platform} />
+                  {game.developer ? (
+                    <Fact icon="building" label={t.developer} value={game.developer} />
+                  ) : null}
+                  {game.released_year ? (
+                    <Fact icon="calendar" label={t.released} value={game.released_year} />
+                  ) : null}
+                  <Fact icon="user" label={t.players} value={String(game.players ?? 1)} />
                 </dl>
               </section>
 
-              <TagSection emptyText={t.noData} items={categories} title={t.categories} />
+              <section className="rounded-box border border-base-300 bg-base-100 p-5 shadow-sm">
+                <h2 className="flex items-center gap-2 text-lg font-semibold">
+                  <AppIcon className="h-4 w-4 text-primary" name="tag" />
+                  {t.categories}
+                </h2>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <Link
+                    className="badge badge-primary badge-outline hover:badge-primary"
+                    params={{ locale: lang, slug: topicCategory.slug }}
+                    to="/$locale/category/$slug"
+                  >
+                    {topicCategory.name}
+                  </Link>
+                  {categories.map((item) => (
+                    <span className="badge badge-outline" key={item}>
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </section>
+
               <TagSection emptyText={t.noData} items={languages} title={t.languages} />
             </aside>
           </section>
@@ -430,7 +465,7 @@ function GameShareActions({
   const [posterUrl, setPosterUrl] = useState('')
   const [shareMessage, setShareMessage] = useState('')
   const [isGeneratingPoster, setIsGeneratingPoster] = useState(false)
-  const title = game.name || 'GGEMU'
+  const title = game.name || siteConfig.SITE_NAME
 
   useEffect(() => {
     function handlePointerDown(event: PointerEvent) {
@@ -500,7 +535,7 @@ function GameShareActions({
     <>
       <details className="dropdown" ref={dropdownRef}>
         <summary className="btn btn-outline btn-lg w-full px-5 sm:w-auto">
-          <i className="ri-share-line text-xl" />
+          <AppIcon className="h-5 w-5" name="share" />
           {labels.share}
         </summary>
         <ul className="menu dropdown-content z-50 mt-2 w-44 rounded-box border border-base-300 bg-base-100 p-2 shadow-xl">
@@ -510,13 +545,17 @@ function GameShareActions({
               onClick={() => void handleGeneratePoster()}
               type="button"
             >
-              <i className={isGeneratingPoster ? 'loading loading-spinner loading-xs' : 'ri-image-line'} />
+              {isGeneratingPoster ? (
+                <span className="loading loading-spinner loading-xs" />
+              ) : (
+                <AppIcon className="h-4 w-4" name="image" />
+              )}
               {labels.generatePoster}
             </button>
           </li>
           <li>
             <button onClick={() => void handleSystemShare()} type="button">
-              <i className="ri-share-forward-line" />
+              <AppIcon className="h-4 w-4" name="share-forward" />
               {labels.systemShare}
             </button>
           </li>
@@ -540,7 +579,7 @@ function GameShareActions({
                 onClick={() => setPosterUrl('')}
                 type="button"
               >
-                <i className="ri-close-line text-xl" />
+                <AppIcon className="h-5 w-5" name="close" />
               </button>
             </div>
             <img
@@ -554,7 +593,7 @@ function GameShareActions({
                 download={`${getPosterFileName(title)}.png`}
                 href={posterUrl}
               >
-                <i className="ri-download-line" />
+                <AppIcon className="h-4 w-4" name="download" />
                 {labels.downloadPoster}
               </a>
             </div>
@@ -591,7 +630,7 @@ async function createPosterDataUrl({
   canvas.height = 1080
   drawPosterBackground(context)
   await drawPosterCover(context, game)
-  const titleBottom = drawPosterTitle(context, game.name || 'GGEMU')
+  const titleBottom = drawPosterTitle(context, game.name || siteConfig.SITE_NAME)
   drawPosterKeywords(context, game.keywords, titleBottom + 14)
   drawPosterQrCard(context)
   await drawPosterQr(context, url)
@@ -696,6 +735,8 @@ function drawPosterQrCard(context: CanvasRenderingContext2D) {
 }
 
 async function drawPosterQr(context: CanvasRenderingContext2D, url: string) {
+  // Dynamically load qrcode only when the user explicitly clicks "Generate Poster"
+  const { default: QRCode } = await import('qrcode')
   const qrDataUrl = await QRCode.toDataURL(url, {
     errorCorrectionLevel: 'M',
     margin: 1,
@@ -927,18 +968,38 @@ function Stat({
   )
 }
 
-function ContentPanel({ title, value }: { title: string; value?: string }) {
-  if (!value) {
+function ContentPanel({
+  tips,
+  title,
+  value,
+}: {
+  tips?: ReadonlyArray<string>
+  title: string
+  value?: string
+}) {
+  if (!value && (!tips || tips.length === 0)) {
     return null
   }
 
   return (
     <section className="rounded-box border border-base-300 bg-base-100 p-6 shadow-sm">
       <h2 className="flex items-center gap-2 text-xl font-semibold">
-        <i className="ri-file-text-line text-primary" />
+        <AppIcon className="h-5 w-5 text-primary" name="file-text" />
         {title}
       </h2>
-      <p className="mt-4 whitespace-pre-line leading-7 text-base-content/75">{value}</p>
+      {value ? (
+        <p className="mt-4 whitespace-pre-line leading-7 text-base-content/75">{value}</p>
+      ) : null}
+      {tips && tips.length > 0 ? (
+        <div className="mt-5 border-t border-base-300 pt-4">
+          <h3 className="text-base font-semibold text-base-content">Practical Tips</h3>
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-base-content/75">
+            {tips.map((tip) => (
+              <li key={tip}>{tip}</li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
     </section>
   )
 }
@@ -953,7 +1014,7 @@ function KeywordPanel({ title, value }: { title: string; value?: string }) {
   return (
     <section className="rounded-box border border-base-300 bg-base-100 p-6 shadow-sm">
       <h2 className="flex items-center gap-2 text-xl font-semibold">
-        <i className="ri-price-tag-3-line text-primary" />
+        <AppIcon className="h-5 w-5 text-primary" name="tag" />
         {title}
       </h2>
       <div className="mt-4 flex flex-wrap gap-2">
@@ -999,10 +1060,12 @@ function FaqSection({
 }
 
 function RelatedGameSection({
+  categorySlug,
   games,
   lang,
   title,
 }: {
+  categorySlug: string
   games: Array<PublicGame>
   lang: Locale
   title: string
@@ -1013,7 +1076,16 @@ function RelatedGameSection({
 
   return (
     <section>
-      <h2 className="text-xl font-semibold">{title}</h2>
+      <div className="flex items-center justify-between gap-4">
+        <h2 className="text-xl font-semibold">{title}</h2>
+        <Link
+          className="link link-primary text-sm font-medium"
+          params={{ locale: lang, slug: categorySlug }}
+          to="/$locale/category/$slug"
+        >
+          View category
+        </Link>
+      </div>
       <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {games.map((game) => (
           <RelatedGameCard game={game} key={game.url_slug ?? game._id} lang={lang} />
@@ -1065,8 +1137,11 @@ function RelatedGameCard({ game, lang }: { game: PublicGame; lang: Locale }) {
           <img
             alt={game.name ?? 'Game cover'}
             className="h-full w-full object-cover"
+            decoding="async"
+            height={384}
             loading="lazy"
             src={game.game_cover}
+            width={512}
           />
         ) : (
           <div className="flex h-full items-center justify-center text-base-content/40">
@@ -1092,14 +1167,14 @@ function Fact({
   label,
   value,
 }: {
-  icon: string
+  icon: 'gamepad' | 'building' | 'calendar' | 'user'
   label: string
   value?: string
 }) {
   return (
     <div className="flex items-start justify-between gap-4 border-b border-base-300 pb-3 last:border-0 last:pb-0">
       <dt className="flex items-center gap-2 text-base-content/55">
-        <i className={icon} />
+        <AppIcon className="h-4 w-4" name={icon} />
         {label}
       </dt>
       <dd className="text-right font-medium">{value || '-'}</dd>
@@ -1119,7 +1194,7 @@ function TagSection({
   return (
     <section className="rounded-box border border-base-300 bg-base-100 p-5 shadow-sm">
       <h2 className="flex items-center gap-2 text-lg font-semibold">
-        <i className="ri-price-tag-3-line text-primary" />
+        <AppIcon className="h-4 w-4 text-primary" name="tag" />
         {title}
       </h2>
       <div className="mt-3 flex flex-wrap gap-2">

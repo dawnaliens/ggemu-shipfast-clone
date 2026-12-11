@@ -1,24 +1,19 @@
-import { createFileRoute, notFound, redirect } from '@tanstack/react-router'
+import { createFileRoute, notFound } from '@tanstack/react-router'
 import { findLaunchGame } from '#/lib/launch-catalog'
 import { siteConfig } from '#/lib/site-config'
 
 export const Route = createFileRoute('/$locale/games/$gameId/play')({
-  beforeLoad: ({ location, params }) => {
-    if (!location.searchStr) {
-      return
-    }
-
-    throw redirect({
-      params,
-      replace: true,
-      to: '/$locale/games/$gameId/play',
-    })
-  },
   loader: ({ params }) => {
     const entry = findLaunchGame(params.gameId)
     if (!entry) throw notFound()
     return entry
   },
+  head: ({ loaderData }) => ({
+    meta: [
+      { title: loaderData ? `Play ${loaderData.metadata.name} | ${siteConfig.SITE_NAME}` : siteConfig.SITE_NAME },
+      { name: 'robots', content: 'noindex, nofollow' },
+    ],
+  }),
   headers: () => ({ 'X-Robots-Tag': 'noindex, nofollow' }),
   component: LocalizedPlayGamePage,
 })

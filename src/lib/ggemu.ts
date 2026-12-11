@@ -1,6 +1,6 @@
 import { createServerFn } from '@tanstack/react-start'
 import { notFound } from '@tanstack/react-router'
-import { findLaunchGame, launchCatalog } from './launch-catalog'
+import { findLaunchGame, getRelatedLaunchGames, launchCatalog } from './launch-catalog'
 import { getRequestUrl } from '@tanstack/react-start/server'
 
 const API_BASE_URL = 'https://ggemu.com'
@@ -512,8 +512,7 @@ export const getRelatedGamePageData = createServerFn({ method: 'GET' })
   }))
   .handler(async ({ data }) => {
     return {
-      relatedByCategory: launchCatalog.filter(({ id }) => id !== data.currentId)
-        .map(({ metadata }) => metadata),
+      relatedByCategory: getRelatedLaunchGames(data.currentId, 6),
       relatedByDeveloper: [],
     } satisfies RelatedGamesData
   })

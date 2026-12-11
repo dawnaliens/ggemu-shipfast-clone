@@ -1,7 +1,6 @@
 import {
   Outlet,
   createFileRoute,
-  redirect,
   useRouterState,
 } from '@tanstack/react-router'
 import { useServerFn } from '@tanstack/react-start'
@@ -30,6 +29,7 @@ import {
   type GameSearchSort,
   type GameSearchResult,
   type Locale,
+  type PublicGame,
   getGameFilterOptions,
   searchGames,
 } from '#/lib/ggemu'
@@ -43,7 +43,7 @@ import {
 } from '#/lib/site-config'
 import { getSeoOrigin } from '#/lib/seo'
 
-const DEFAULT_HOME_REQUEST_SIZE = 20
+const DEFAULT_HOME_REQUEST_SIZE = 100
 
 type HomeSearch = {
   template?: SiteTemplate
@@ -63,42 +63,80 @@ function getSearchTemplate(search: unknown) {
   return normalizeSiteTemplate((search as Record<string, unknown>).template)
 }
 
-function parseHomeSearchStr(searchStr: string) {
-  const searchParams = new URLSearchParams(searchStr)
-  const template = normalizeSiteTemplate(searchParams.get('template'))
+function buildHomeStructuredData(canonicalUrl: string, games: Array<PublicGame>) {
+  const origin = new URL(canonicalUrl).origin
 
   return {
-    hasTemplateOnly: Boolean(template) && Array.from(searchParams.keys()).length === 1,
-    template,
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${origin}/#organization`,
+        name: siteConfig.SITE_NAME,
+        url: canonicalUrl,
+        logo: {
+          '@type': 'ImageObject',
+          url: `${origin}/icon-512.png`,
+          width: 512,
+          height: 512,
+        },
+        ...(siteConfig.SITE_EMAIL
+          ? {
+              contactPoint: {
+                '@type': 'ContactPoint',
+                contactType: 'customer support',
+                email: siteConfig.SITE_EMAIL,
+              },
+            }
+          : {}),
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${origin}/#website`,
+        url: canonicalUrl,
+        name: siteConfig.SITE_NAME,
+        description: siteDescription,
+        inLanguage: 'en',
+        publisher: {
+          '@id': `${origin}/#organization`,
+        },
+      },
+      {
+        '@type': 'CollectionPage',
+        '@id': `${origin}/#webpage`,
+        url: canonicalUrl,
+        name: 'Play Free Browser Puzzle Games Online | Tiny Web Game',
+        description: siteDescription,
+        isPartOf: {
+          '@id': `${origin}/#website`,
+        },
+        inLanguage: 'en',
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: games.length,
+          itemListElement: games.map((game, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            name: game.name,
+            url: `${origin}/games/${game.url_slug ?? game._id ?? ''}`,
+          })),
+        },
+      },
+    ],
   }
 }
 
 export const Route = createFileRoute('/$locale')({
   validateSearch: validateHomeSearch,
-  headers: ({ match }) =>
+  headers: ({ match }): Record<string, string> =>
     getSearchTemplate(match.search)
       ? {
+          'Cache-Control': 'no-store',
           'X-Robots-Tag': 'noindex, nofollow',
         }
-      : undefined,
-  beforeLoad: ({ location, params }) => {
-    if (!location.searchStr || location.pathname !== `/${params.locale}`) {
-      return undefined as never
-    }
-
-    const { hasTemplateOnly, template } = parseHomeSearchStr(location.searchStr)
-
-    if (!hasTemplateOnly) {
-      throw redirect({
-        params: { locale: params.locale },
-        replace: true,
-        search: template ? { template } : {},
-        to: '/$locale',
-      })
-    }
-
-    return undefined as never
-  },
+      : {
+          'Cache-Control': 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400',
+        },
   loaderDeps: ({ search }): HomeSearch => ({
     template: getSearchTemplate(search),
   }),
@@ -160,23 +198,24 @@ export const Route = createFileRoute('/$locale')({
     }
 
     const data = loaderData as unknown as HomeLoaderData | undefined
+    const canonicalUrl = data?.seoOrigin ? `${data.seoOrigin}/` : 'https://tinywebgame.com/'
     const meta = {
-      title: 'Tiny Web Game | Play Browser Puzzle Games',
+      title: 'Play Free Browser Puzzle Games Online | Tiny Web Game',
       description: siteDescription,
-      keywords: 'browser puzzle games, Minesweeper, EBB, Ultimate Sudoku, Sticker Book Puzzle, MURDOKU, PIXELTRIS, Chess Traveler, Mowing Mazes, Onet Master, Duo Survival, Kodingergoy, Find Star 14, ZooBlocks, Chess Battle, American Mahjong, Chaotic Spin, Sweet World, Choo Choo World, Pool Battle, Tamaweb, Sport Battle, Watermelon Drop, Simon Says, FLOWLINE, Firewood Splitting Simulator, HER TREES: First Puzzle, Cat Survivors, Doodle God',
     }
     const isTemplatePreview = Boolean(getSearchTemplate(match.search))
+    const structuredData = buildHomeStructuredData(canonicalUrl, data?.games ?? [])
 
     return {
       links: data?.seoOrigin
-        ? [{ rel: 'canonical', href: `${data.seoOrigin}/` }]
+        ? [{ rel: 'canonical', href: canonicalUrl }]
         : undefined,
       meta: [
         { title: meta.title },
         { name: 'description', content: meta.description },
-        { name: 'keywords', content: meta.keywords },
         { property: 'og:title', content: meta.title },
         { property: 'og:description', content: meta.description },
+        { property: 'og:url', content: canonicalUrl },
         { property: 'og:type', content: 'website' },
         { name: 'twitter:card', content: 'summary_large_image' },
         { name: 'twitter:title', content: meta.title },
@@ -184,6 +223,12 @@ export const Route = createFileRoute('/$locale')({
         ...(isTemplatePreview
           ? [{ name: 'robots', content: 'noindex,nofollow' }]
           : []),
+      ],
+      scripts: [
+        {
+          type: 'application/ld+json',
+          children: JSON.stringify(structuredData).replace(/</g, '\\u003c'),
+        },
       ],
     }
   },

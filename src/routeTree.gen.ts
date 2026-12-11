@@ -14,6 +14,7 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as RandomRouteImport } from './routes/random'
 import { Route as ManifestDotwebmanifestRouteImport } from './routes/manifest[.]webmanifest'
+import { Route as AdsDottxtRouteImport } from './routes/ads[.]txt'
 import { Route as LocaleRouteImport } from './routes/$locale'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as GamesGameIdRouteImport } from './routes/games/$gameId'
@@ -24,12 +25,14 @@ import { Route as LocalePrivacyPolicyRouteImport } from './routes/$locale.privac
 import { Route as LocalePlayMyRomRouteImport } from './routes/$locale.play-my-rom'
 import { Route as LocaleLiveRouteImport } from './routes/$locale.live'
 import { Route as LocaleDealsRouteImport } from './routes/$locale.deals'
+import { Route as LocaleContactRouteImport } from './routes/$locale.contact'
 import { Route as LocaleBlogRouteImport } from './routes/$locale.blog'
 import { Route as LocaleAboutRouteImport } from './routes/$locale.about'
 import { Route as GamesGameIdPlayRouteImport } from './routes/games/$gameId/play'
 import { Route as UsernameStatusStatusidRouteImport } from './routes/$username/status/$statusid'
 import { Route as UsernameArticleStatusidRouteImport } from './routes/$username/article/$statusid'
 import { Route as LocaleGamesGameIdRouteImport } from './routes/$locale.games.$gameId'
+import { Route as LocaleCategorySlugRouteImport } from './routes/$locale.category.$slug'
 import { Route as LocaleBlogBlogIdRouteImport } from './routes/$locale.blog.$blogId'
 import { Route as LocaleGamesGameIdPlayRouteImport } from './routes/$locale.games.$gameId.play'
 import { Route as LocaleGamesGameIdDownloadRouteImport } from './routes/$locale.games.$gameId.download'
@@ -58,6 +61,11 @@ const RandomRoute = RandomRouteImport.update({
 const ManifestDotwebmanifestRoute = ManifestDotwebmanifestRouteImport.update({
   id: '/manifest.webmanifest',
   path: '/manifest.webmanifest',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdsDottxtRoute = AdsDottxtRouteImport.update({
+  id: '/ads.txt',
+  path: '/ads.txt',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LocaleRoute = LocaleRouteImport.update({
@@ -110,6 +118,11 @@ const LocaleDealsRoute = LocaleDealsRouteImport.update({
   path: '/deals',
   getParentRoute: () => LocaleRoute,
 } as any)
+const LocaleContactRoute = LocaleContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => LocaleRoute,
+} as any)
 const LocaleBlogRoute = LocaleBlogRouteImport.update({
   id: '/blog',
   path: '/blog',
@@ -140,6 +153,11 @@ const LocaleGamesGameIdRoute = LocaleGamesGameIdRouteImport.update({
   path: '/games/$gameId',
   getParentRoute: () => LocaleRoute,
 } as any)
+const LocaleCategorySlugRoute = LocaleCategorySlugRouteImport.update({
+  id: '/category/$slug',
+  path: '/category/$slug',
+  getParentRoute: () => LocaleRoute,
+} as any)
 const LocaleBlogBlogIdRoute = LocaleBlogBlogIdRouteImport.update({
   id: '/$blogId',
   path: '/$blogId',
@@ -166,6 +184,7 @@ const LocaleDealsSteamSteamAppIdRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$locale': typeof LocaleRouteWithChildren
+  '/ads.txt': typeof AdsDottxtRoute
   '/manifest.webmanifest': typeof ManifestDotwebmanifestRoute
   '/random': typeof RandomRoute
   '/robots.txt': typeof RobotsDottxtRoute
@@ -173,6 +192,7 @@ export interface FileRoutesByFullPath {
   '/x': typeof XRoute
   '/$locale/about': typeof LocaleAboutRoute
   '/$locale/blog': typeof LocaleBlogRouteWithChildren
+  '/$locale/contact': typeof LocaleContactRoute
   '/$locale/deals': typeof LocaleDealsRoute
   '/$locale/live': typeof LocaleLiveRoute
   '/$locale/play-my-rom': typeof LocalePlayMyRomRoute
@@ -182,6 +202,7 @@ export interface FileRoutesByFullPath {
   '/api/share-image': typeof ApiShareImageRoute
   '/games/$gameId': typeof GamesGameIdRouteWithChildren
   '/$locale/blog/$blogId': typeof LocaleBlogBlogIdRoute
+  '/$locale/category/$slug': typeof LocaleCategorySlugRoute
   '/$locale/games/$gameId': typeof LocaleGamesGameIdRouteWithChildren
   '/$username/article/$statusid': typeof UsernameArticleStatusidRoute
   '/$username/status/$statusid': typeof UsernameStatusStatusidRoute
@@ -193,6 +214,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$locale': typeof LocaleRouteWithChildren
+  '/ads.txt': typeof AdsDottxtRoute
   '/manifest.webmanifest': typeof ManifestDotwebmanifestRoute
   '/random': typeof RandomRoute
   '/robots.txt': typeof RobotsDottxtRoute
@@ -200,6 +222,7 @@ export interface FileRoutesByTo {
   '/x': typeof XRoute
   '/$locale/about': typeof LocaleAboutRoute
   '/$locale/blog': typeof LocaleBlogRouteWithChildren
+  '/$locale/contact': typeof LocaleContactRoute
   '/$locale/deals': typeof LocaleDealsRoute
   '/$locale/live': typeof LocaleLiveRoute
   '/$locale/play-my-rom': typeof LocalePlayMyRomRoute
@@ -209,6 +232,7 @@ export interface FileRoutesByTo {
   '/api/share-image': typeof ApiShareImageRoute
   '/games/$gameId': typeof GamesGameIdRouteWithChildren
   '/$locale/blog/$blogId': typeof LocaleBlogBlogIdRoute
+  '/$locale/category/$slug': typeof LocaleCategorySlugRoute
   '/$locale/games/$gameId': typeof LocaleGamesGameIdRouteWithChildren
   '/$username/article/$statusid': typeof UsernameArticleStatusidRoute
   '/$username/status/$statusid': typeof UsernameStatusStatusidRoute
@@ -221,6 +245,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/$locale': typeof LocaleRouteWithChildren
+  '/ads.txt': typeof AdsDottxtRoute
   '/manifest.webmanifest': typeof ManifestDotwebmanifestRoute
   '/random': typeof RandomRoute
   '/robots.txt': typeof RobotsDottxtRoute
@@ -228,6 +253,7 @@ export interface FileRoutesById {
   '/x': typeof XRoute
   '/$locale/about': typeof LocaleAboutRoute
   '/$locale/blog': typeof LocaleBlogRouteWithChildren
+  '/$locale/contact': typeof LocaleContactRoute
   '/$locale/deals': typeof LocaleDealsRoute
   '/$locale/live': typeof LocaleLiveRoute
   '/$locale/play-my-rom': typeof LocalePlayMyRomRoute
@@ -237,6 +263,7 @@ export interface FileRoutesById {
   '/api/share-image': typeof ApiShareImageRoute
   '/games/$gameId': typeof GamesGameIdRouteWithChildren
   '/$locale/blog/$blogId': typeof LocaleBlogBlogIdRoute
+  '/$locale/category/$slug': typeof LocaleCategorySlugRoute
   '/$locale/games/$gameId': typeof LocaleGamesGameIdRouteWithChildren
   '/$username/article/$statusid': typeof UsernameArticleStatusidRoute
   '/$username/status/$statusid': typeof UsernameStatusStatusidRoute
@@ -250,6 +277,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/$locale'
+    | '/ads.txt'
     | '/manifest.webmanifest'
     | '/random'
     | '/robots.txt'
@@ -257,6 +285,7 @@ export interface FileRouteTypes {
     | '/x'
     | '/$locale/about'
     | '/$locale/blog'
+    | '/$locale/contact'
     | '/$locale/deals'
     | '/$locale/live'
     | '/$locale/play-my-rom'
@@ -266,6 +295,7 @@ export interface FileRouteTypes {
     | '/api/share-image'
     | '/games/$gameId'
     | '/$locale/blog/$blogId'
+    | '/$locale/category/$slug'
     | '/$locale/games/$gameId'
     | '/$username/article/$statusid'
     | '/$username/status/$statusid'
@@ -277,6 +307,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/$locale'
+    | '/ads.txt'
     | '/manifest.webmanifest'
     | '/random'
     | '/robots.txt'
@@ -284,6 +315,7 @@ export interface FileRouteTypes {
     | '/x'
     | '/$locale/about'
     | '/$locale/blog'
+    | '/$locale/contact'
     | '/$locale/deals'
     | '/$locale/live'
     | '/$locale/play-my-rom'
@@ -293,6 +325,7 @@ export interface FileRouteTypes {
     | '/api/share-image'
     | '/games/$gameId'
     | '/$locale/blog/$blogId'
+    | '/$locale/category/$slug'
     | '/$locale/games/$gameId'
     | '/$username/article/$statusid'
     | '/$username/status/$statusid'
@@ -304,6 +337,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/$locale'
+    | '/ads.txt'
     | '/manifest.webmanifest'
     | '/random'
     | '/robots.txt'
@@ -311,6 +345,7 @@ export interface FileRouteTypes {
     | '/x'
     | '/$locale/about'
     | '/$locale/blog'
+    | '/$locale/contact'
     | '/$locale/deals'
     | '/$locale/live'
     | '/$locale/play-my-rom'
@@ -320,6 +355,7 @@ export interface FileRouteTypes {
     | '/api/share-image'
     | '/games/$gameId'
     | '/$locale/blog/$blogId'
+    | '/$locale/category/$slug'
     | '/$locale/games/$gameId'
     | '/$username/article/$statusid'
     | '/$username/status/$statusid'
@@ -332,6 +368,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   LocaleRoute: typeof LocaleRouteWithChildren
+  AdsDottxtRoute: typeof AdsDottxtRoute
   ManifestDotwebmanifestRoute: typeof ManifestDotwebmanifestRoute
   RandomRoute: typeof RandomRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
@@ -378,6 +415,13 @@ declare module '@tanstack/react-router' {
       path: '/manifest.webmanifest'
       fullPath: '/manifest.webmanifest'
       preLoaderRoute: typeof ManifestDotwebmanifestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ads.txt': {
+      id: '/ads.txt'
+      path: '/ads.txt'
+      fullPath: '/ads.txt'
+      preLoaderRoute: typeof AdsDottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/$locale': {
@@ -450,6 +494,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LocaleDealsRouteImport
       parentRoute: typeof LocaleRoute
     }
+    '/$locale/contact': {
+      id: '/$locale/contact'
+      path: '/contact'
+      fullPath: '/$locale/contact'
+      preLoaderRoute: typeof LocaleContactRouteImport
+      parentRoute: typeof LocaleRoute
+    }
     '/$locale/blog': {
       id: '/$locale/blog'
       path: '/blog'
@@ -490,6 +541,13 @@ declare module '@tanstack/react-router' {
       path: '/games/$gameId'
       fullPath: '/$locale/games/$gameId'
       preLoaderRoute: typeof LocaleGamesGameIdRouteImport
+      parentRoute: typeof LocaleRoute
+    }
+    '/$locale/category/$slug': {
+      id: '/$locale/category/$slug'
+      path: '/category/$slug'
+      fullPath: '/$locale/category/$slug'
+      preLoaderRoute: typeof LocaleCategorySlugRouteImport
       parentRoute: typeof LocaleRoute
     }
     '/$locale/blog/$blogId': {
@@ -551,12 +609,14 @@ const LocaleGamesGameIdRouteWithChildren =
 interface LocaleRouteChildren {
   LocaleAboutRoute: typeof LocaleAboutRoute
   LocaleBlogRoute: typeof LocaleBlogRouteWithChildren
+  LocaleContactRoute: typeof LocaleContactRoute
   LocaleDealsRoute: typeof LocaleDealsRoute
   LocaleLiveRoute: typeof LocaleLiveRoute
   LocalePlayMyRomRoute: typeof LocalePlayMyRomRoute
   LocalePrivacyPolicyRoute: typeof LocalePrivacyPolicyRoute
   LocaleRandomRoute: typeof LocaleRandomRoute
   LocaleTermsOfServiceRoute: typeof LocaleTermsOfServiceRoute
+  LocaleCategorySlugRoute: typeof LocaleCategorySlugRoute
   LocaleGamesGameIdRoute: typeof LocaleGamesGameIdRouteWithChildren
   LocaleDealsSteamSteamAppIdRoute: typeof LocaleDealsSteamSteamAppIdRoute
 }
@@ -564,12 +624,14 @@ interface LocaleRouteChildren {
 const LocaleRouteChildren: LocaleRouteChildren = {
   LocaleAboutRoute: LocaleAboutRoute,
   LocaleBlogRoute: LocaleBlogRouteWithChildren,
+  LocaleContactRoute: LocaleContactRoute,
   LocaleDealsRoute: LocaleDealsRoute,
   LocaleLiveRoute: LocaleLiveRoute,
   LocalePlayMyRomRoute: LocalePlayMyRomRoute,
   LocalePrivacyPolicyRoute: LocalePrivacyPolicyRoute,
   LocaleRandomRoute: LocaleRandomRoute,
   LocaleTermsOfServiceRoute: LocaleTermsOfServiceRoute,
+  LocaleCategorySlugRoute: LocaleCategorySlugRoute,
   LocaleGamesGameIdRoute: LocaleGamesGameIdRouteWithChildren,
   LocaleDealsSteamSteamAppIdRoute: LocaleDealsSteamSteamAppIdRoute,
 }
@@ -592,6 +654,7 @@ const GamesGameIdRouteWithChildren = GamesGameIdRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   LocaleRoute: LocaleRouteWithChildren,
+  AdsDottxtRoute: AdsDottxtRoute,
   ManifestDotwebmanifestRoute: ManifestDotwebmanifestRoute,
   RandomRoute: RandomRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,

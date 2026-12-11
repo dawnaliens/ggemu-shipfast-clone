@@ -1,8 +1,11 @@
 import type { PublicGame } from './ggemu'
 
 export const productionHost = 'tinywebgame.com'
+export const catalogLastUpdated = '2026-12-11'
 export const siteDescription =
-  'Play free browser puzzle games, from Minesweeper and Sudoku to sticker puzzles and puzzle-platformers. No download needed.'
+  'Play 48 free browser puzzle and casual games, from Minesweeper and Sudoku to sticker puzzles and platformers. Instant play with no download or signup.'
+
+export const legalPublicPaths = ['/about', '/contact', '/privacy', '/terms'] as const
 
 const game = (
   id: string,
@@ -472,10 +475,204 @@ export const launchCatalog = [
   ),
 ]
 
+export type GameTopicCategory = {
+  slug: string
+  name: string
+  shortName: string
+  metaTitle: string
+  metaDescription: string
+  intro: string
+  guideParagraph: string
+}
+
+export const gameTopicCategories: ReadonlyArray<GameTopicCategory> = [
+  {
+    slug: 'logic-puzzles',
+    name: 'Logic & Number Puzzles',
+    shortName: 'Logic & Number',
+    metaTitle: 'Free Logic & Number Browser Puzzles | Tiny Web Game',
+    metaDescription:
+      'Play 8 free logic, Sudoku, coding, and deduction puzzle games in your browser. Hand-tested HTML5 games with no download or signup.',
+    intro:
+      'Deduction grids, classic Sudoku, coding loops, and element-combining puzzles built for thoughtful play at your own pace.',
+    guideParagraph:
+      'Logic and number puzzles reward careful observation over reflexes. Whether you want a classic 9×9 grid in Ultimate Sudoku, witness deduction in MURDOKU, visual command sequencing in Kodingergoy and Simon Says, or shelf-sorting logic in Market Sort, every title in this collection launches directly in your browser without downloads. Most games here work smoothly with a mouse or trackpad, and you can pause and think between moves.',
+  },
+  {
+    slug: 'board-and-tile',
+    name: 'Board & Tile Strategy Games',
+    shortName: 'Board & Tile',
+    metaTitle: 'Free Board & Tile Browser Games | Tiny Web Game',
+    metaDescription:
+      'Play 9 free chess, mahjong, match-3, sand-block, and tile-matching games online. Instant HTML5 browser play with no download.',
+    intro:
+      'Classic tabletop strategy meets relaxing tile matching — from 3D chess and American mahjong to falling-sand blocks and fruit merges.',
+    guideParagraph:
+      'Board and tile games combine clear rules with high replay value. Try traditional strategy against computer opponents in King’s Gambit, Chess Battle, and American Mahjong, explore playful house rules in Chess Traveler, or unwind with spatial matching in PIXELTRIS, Onet Master, ZooBlocks, Sweet World, and Watermelon Drop. All titles run directly in a desktop browser so you can finish a quick match during a short break.',
+  },
+  {
+    slug: 'hidden-and-creative',
+    name: 'Hidden Object & Creative Games',
+    shortName: 'Hidden & Creative',
+    metaTitle: 'Free Hidden Object & Creative Games | Tiny Web Game',
+    metaDescription:
+      'Play 8 free hidden-object, point-and-click, sticker, room design, and virtual pet games in your browser with no download required.',
+    intro:
+      'Search monochrome scenes for hidden stars, decorate cozy rooms, build wooden train tracks, or care for a pixel-art virtual pet.',
+    guideParagraph:
+      'If you prefer curiosity and creativity over timers, this collection brings together point-and-click mysteries and relaxing sandbox games. Uncover clever visual secrets in Find Star 14, Find Star 15, HER TREES: First Puzzle, and I-SPY, or slow down with Sticker Book Puzzle, Decor Life, Choo Choo World, and Tamaweb. Every game here is controlled with simple mouse clicks and drags in a standard browser.',
+  },
+  {
+    slug: 'physics-and-platformers',
+    name: 'Physics & Platformer Puzzles',
+    shortName: 'Physics & Platformers',
+    metaTitle: 'Free Physics & Platformer Games | Tiny Web Game',
+    metaDescription:
+      'Play 6 free browser physics puzzles and puzzle-platformers including EBB, Level Devil, Happy Glass, and Cut the Rope. No download needed.',
+    intro:
+      'Combine movement, gravity, and clever timing to solve room puzzles, guide flowing water, and survive deceptive platforming traps.',
+    guideParagraph:
+      'Physics and platformer puzzles blend spatial reasoning with hands-on execution. Draw lines to guide water in Happy Glass, time rope cuts in Cut the Rope: Time Travel, slide through garden routes in Mowing Mazes, or grab a keyboard for atmospheric exploration in EBB, co-op switches in Duo Survival, and razor-sharp trap platforming in Level Devil. Check each game’s control notes for keyboard versus mouse play.',
+  },
+  {
+    slug: 'arcade-and-reflex',
+    name: 'Arcade & Reflex Games',
+    shortName: 'Arcade & Reflex',
+    metaTitle: 'Free Arcade & Reflex Browser Games | Tiny Web Game',
+    metaDescription:
+      'Play 8 free HTML5 arcade, pinball, tower defense, survival, and reflex games online in your browser. Instant play with no download.',
+    intro:
+      'Fast sessions built around crisp timing, dodging, tower upgrades, and chasing a higher score in minutes.',
+    guideParagraph:
+      'When you want instant energy instead of slow deduction, jump into quick arcade loops. Test one-button timing in Chaotic Spin and Micro Waver, steer through hazards in Cyber Snake and Doodle Shooter, defend waves in Cat Survivors, CatRobot Idle TD, and Battle Nint3D, or launch balls across SEPHORA Pinball. Each game opens straight in your browser for short, repeatable runs.',
+  },
+  {
+    slug: 'sports-and-racing',
+    name: 'Sports, Driving & Simulation',
+    shortName: 'Sports & Racing',
+    metaTitle: 'Free Sports & Racing Browser Games | Tiny Web Game',
+    metaDescription:
+      'Play 9 free browser sports, kart racing, highway driving, snowboarding, and 3D simulation games online with no download required.',
+    intro:
+      'Cue sports, badminton, table soccer, downhill snowboarding, kart racing, and relaxing 3D simulations playable right in your browser.',
+    guideParagraph:
+      'Challenge computer opponents or a friend on the same device across Pool Battle, Sport Battle, Foosball 2018, and Smash Badminton. Prefer speed and flow? Carve down endless slopes in FLOWLINE, race cardboard tracks in Kartboard, weave through highway traffic in Roadster Rush, roam open roads in Ride Tales, or unwind splitting logs in Firewood Splitting Simulator. All nine games launch in modern desktop browsers without installation.',
+  },
+] as const
+
+const categoryGroups: Record<string, string> = {
+  'Logic puzzle': 'logic-puzzles',
+  'Coding puzzle': 'logic-puzzles',
+  'Sorting puzzle': 'logic-puzzles',
+  'Combination puzzle': 'logic-puzzles',
+  'Color-matching puzzle': 'logic-puzzles',
+  'Chess': 'board-and-tile',
+  'Chess puzzle': 'board-and-tile',
+  'Board strategy': 'board-and-tile',
+  'Tile strategy': 'board-and-tile',
+  'Tile-matching puzzle': 'board-and-tile',
+  'Match-3 puzzle': 'board-and-tile',
+  'Block puzzle': 'board-and-tile',
+  'Falling-block puzzle': 'board-and-tile',
+  'Merge puzzle': 'board-and-tile',
+  'Hidden-object puzzle': 'hidden-and-creative',
+  'Point-and-click puzzle': 'hidden-and-creative',
+  'Sticker puzzle': 'hidden-and-creative',
+  'Room decoration': 'hidden-and-creative',
+  'Building game': 'hidden-and-creative',
+  'Virtual pet simulation': 'hidden-and-creative',
+  'Puzzle-platformer': 'physics-and-platformers',
+  'Precision platformer': 'physics-and-platformers',
+  'Physics puzzle': 'physics-and-platformers',
+  'Maze puzzle': 'physics-and-platformers',
+  'Timing puzzle': 'arcade-and-reflex',
+  'Arcade runner': 'arcade-and-reflex',
+  'Arcade shooter': 'arcade-and-reflex',
+  'Snake arcade': 'arcade-and-reflex',
+  'Survival arcade': 'arcade-and-reflex',
+  'Pinball': 'arcade-and-reflex',
+  'Tower defense': 'arcade-and-reflex',
+  'Lane strategy': 'arcade-and-reflex',
+  'Sports': 'sports-and-racing',
+  'Cue sports': 'sports-and-racing',
+  'Table soccer': 'sports-and-racing',
+  'Badminton': 'sports-and-racing',
+  'Snowboarding': 'sports-and-racing',
+  'Kart racing': 'sports-and-racing',
+  'Driving game': 'sports-and-racing',
+  'Arcade driving': 'sports-and-racing',
+  'Simulation': 'sports-and-racing',
+}
+
+export function getGameTopicGroup(category?: string) {
+  return (category && categoryGroups[category]) || 'logic-puzzles'
+}
+
+export function findTopicCategory(slug: string) {
+  return gameTopicCategories.find((item) => item.slug === slug)
+}
+
+export function getTopicCategoryForGame(game: PublicGame) {
+  const slug = getGameTopicGroup(game.categories?.[0])
+  return findTopicCategory(slug) ?? gameTopicCategories[0]
+}
+
+export function getGamesByTopicCategory(slug: string): Array<PublicGame> {
+  return launchCatalog
+    .filter(({ metadata }) => getGameTopicGroup(metadata.categories?.[0]) === slug)
+    .map(({ metadata }) => metadata)
+}
+
 export function findLaunchGame(id: string) {
   return launchCatalog.find((entry) => entry.id === id)
 }
 
+/**
+ * Selects related games deterministically from the same topic group first using
+ * cyclic neighbors so every game receives balanced inbound links without orphans.
+ */
+export function getRelatedLaunchGames(currentId: string, limit = 6): Array<PublicGame> {
+  const currentIndex = launchCatalog.findIndex(({ id }) => id === currentId)
+  if (currentIndex === -1) {
+    return launchCatalog.slice(0, limit).map(({ metadata }) => metadata)
+  }
+
+  const currentGroup = getGameTopicGroup(launchCatalog[currentIndex].metadata.categories?.[0])
+  const sameGroupIndices: Array<number> = []
+  launchCatalog.forEach((entry, index) => {
+    if (getGameTopicGroup(entry.metadata.categories?.[0]) === currentGroup) {
+      sameGroupIndices.push(index)
+    }
+  })
+
+  const selected: Array<PublicGame> = []
+  const seen = new Set<string>([currentId])
+  const groupPos = sameGroupIndices.indexOf(currentIndex)
+
+  for (let step = 1; step < sameGroupIndices.length && selected.length < limit; step += 1) {
+    const candidate = launchCatalog[sameGroupIndices[(groupPos + step) % sameGroupIndices.length]]
+    if (!seen.has(candidate.id)) {
+      seen.add(candidate.id)
+      selected.push(candidate.metadata)
+    }
+  }
+
+  for (let step = 1; step < launchCatalog.length && selected.length < limit; step += 1) {
+    const candidate = launchCatalog[(currentIndex + step) % launchCatalog.length]
+    if (!seen.has(candidate.id)) {
+      seen.add(candidate.id)
+      selected.push(candidate.metadata)
+    }
+  }
+
+  return selected
+}
+
 export function isIndexablePath(path: string) {
-  return path === '/' || launchCatalog.some(({ id }) => path === `/games/${id}`)
+  return (
+    path === '/' ||
+    (legalPublicPaths as ReadonlyArray<string>).includes(path) ||
+    gameTopicCategories.some(({ slug }) => path === `/category/${slug}`) ||
+    launchCatalog.some(({ id }) => path === `/games/${id}`)
+  )
 }

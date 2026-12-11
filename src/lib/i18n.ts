@@ -1,10 +1,8 @@
 import type { Locale, PublicGame } from '#/lib/ggemu'
 import { enHomeFaqs, enMessages } from '#/lib/i18n/en'
-import { jaHomeFaqs, jaMessages } from '#/lib/i18n/ja'
-import { zhCnHomeFaqs, zhCnMessages } from '#/lib/i18n/zh-CN'
 
 export function normalizeLocale(value: unknown): Locale {
-  return value === 'en' || value === 'ja' ? value : 'zh-CN'
+  return value === 'en' || value === 'ja' ? value : 'en'
 }
 
 export function formatCopy(
@@ -16,24 +14,25 @@ export function formatCopy(
   )
 }
 
+// This production site is English-only; avoid bundling unused zh-CN and ja dictionaries into client JS.
 export const i18n = {
-  'zh-CN': zhCnMessages,
+  'zh-CN': enMessages,
   en: enMessages,
-  ja: jaMessages,
-} satisfies Record<Locale, typeof zhCnMessages>
+  ja: enMessages,
+} satisfies Record<Locale, typeof enMessages>
 
-export function getI18n(locale: Locale) {
-  return i18n[locale]
+export function getI18n(_locale: Locale) {
+  return enMessages
 }
 
 const homeFaqs = {
-  'zh-CN': zhCnHomeFaqs,
+  'zh-CN': enHomeFaqs,
   en: enHomeFaqs,
-  ja: jaHomeFaqs,
-} satisfies Record<Locale, typeof zhCnHomeFaqs>
+  ja: enHomeFaqs,
+} satisfies Record<Locale, typeof enHomeFaqs>
 
-export function getHomeFaqs(locale: Locale) {
-  return homeFaqs[locale]
+export function getHomeFaqs(_locale: Locale) {
+  return homeFaqs.en
 }
 
 const gameDeviceAnswers = new Map([
@@ -161,7 +160,7 @@ export function getGameDetailFaqs(game: PublicGame, locale: Locale) {
     },
     {
       question: `What platform or genre is ${name}?`,
-      answer: `${name}${platform ? ` is a ${platform} game` : ' is a retro game'}${category ? ` in the ${category} category` : ''}. You can use the platform, genre, and related games sections to find similar titles.`,
+      answer: `${name}${platform ? ` is ${getEnglishArticle(platform)} ${platform} game` : ' is a browser game'}${category ? ` in the ${category} category` : ''}. Browse the related games below or filter by category on the home page to discover similar browser games.`,
     },
     {
       question: `What devices can run ${name}?`,
@@ -178,6 +177,10 @@ export function getGameDetailFaqs(game: PublicGame, locale: Locale) {
   ]
 }
 
+function getEnglishArticle(word: string) {
+  return /^(?:[aeiou]|html)/i.test(word.trim()) ? 'an' : 'a'
+}
+
 function compactText(value: string) {
   return value.replace(/\s+/g, ' ').trim()
 }
@@ -187,7 +190,7 @@ function truncateText(value: string, maxLength: number) {
     return value
   }
 
-  return `${value.slice(0, maxLength - 1).trim()}...`
+  return `${value.slice(0, Math.max(0, maxLength - 3)).trim()}...`
 }
 
 export function buildGameDetailSeo(game: PublicGame, locale: Locale) {
@@ -245,25 +248,20 @@ export function buildGameDetailSeo(game: PublicGame, locale: Locale) {
     }
   }
 
+  const seoTitle =
+    name.length <= 24
+      ? `Play ${name} Online Free — No Download`
+      : `Play ${name} Online Free`
+
+  const enrichedDescription = baseDescription
+    ? baseDescription.length < 95
+      ? `${baseDescription} Play ${name} free in your browser with no download or signup.`
+      : baseDescription
+    : `Play ${name} free online in your browser. No download or signup required.`
+
   return {
-    title: [`Play ${name} Online`, platform, year, 'No Download']
-      .filter(Boolean)
-      .join(' | '),
-    description: truncateText(
-      baseDescription ||
-        `Play ${name}${platform ? ` for ${platform}` : ''} online in your browser. No download required.`,
-      155,
-    ),
-    keywords: [
-      `play ${name} online`,
-      `${name} browser game`,
-      platform ? `${platform} games online` : '',
-      categoryText,
-      'retro games online',
-      'no download games',
-      'browser emulator games',
-    ]
-      .filter(Boolean)
-      .join(', '),
+    title: seoTitle,
+    description: truncateText(enrichedDescription, 155),
+    keywords: '',
   }
 }

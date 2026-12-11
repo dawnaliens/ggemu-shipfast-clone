@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { useState } from 'react'
 import {
   HeadContent,
+  Link,
   Outlet,
   Scripts,
   createRootRoute,
@@ -9,7 +10,15 @@ import {
   useRouterState,
 } from '@tanstack/react-router'
 
-import { findLaunchGame, isIndexablePath, productionHost, siteDescription } from '#/lib/launch-catalog'
+import { SiteLayout } from '#/components/site-layout'
+import {
+  findLaunchGame,
+  findTopicCategory,
+  isIndexablePath,
+  launchCatalog,
+  productionHost,
+  siteDescription,
+} from '#/lib/launch-catalog'
 import { ThirdPartyScripts } from '#/components/third-party-scripts'
 import { getDocumentLang, getSeoOrigin } from '#/lib/seo'
 import { serializeSiteConfig, siteConfig } from '#/lib/site-config'
@@ -33,15 +42,38 @@ function getPwaInstallInitScript() {
       window.dispatchEvent(new Event('ggemu:installprompt'));
     });
     if('serviceWorker' in navigator){
-      navigator.serviceWorker.register('/sw.js').catch(function(){});
+      navigator.serviceWorker.getRegistrations().then(function(regs){
+        regs.forEach(function(reg){reg.unregister();});
+      }).catch(function(){});
     }
   `
+}
+
+const allowedStaticPaths = new Set([
+  '/en',
+  '/en/about',
+  '/en/contact',
+  '/en/privacy-policy',
+  '/en/terms-of-service',
+])
+
+function toPublicPath(matchedPath: string) {
+  if (matchedPath === '/en') return '/'
+  if (matchedPath === '/en/about') return '/about'
+  if (matchedPath === '/en/contact') return '/contact'
+  if (matchedPath === '/en/privacy-policy') return '/privacy'
+  if (matchedPath === '/en/terms-of-service') return '/terms'
+  if (matchedPath.startsWith('/en/')) return matchedPath.slice(3)
+  return matchedPath
 }
 
 export const Route = createRootRoute({
   beforeLoad: ({ location }) => {
     const path = location.pathname
-    if (path === '/en' || path === '/en/privacy-policy') return
+    if (allowedStaticPaths.has(path)) return
+
+    const categoryRoute = /^\/en\/category\/([^/]+)$/.exec(path)
+    if (categoryRoute && findTopicCategory(categoryRoute[1])) return
 
     const gameRoute = /^\/en\/games\/([^/]+)(?:\/play)?$/.exec(path)
     if (!gameRoute || !findLaunchGame(gameRoute[1])) throw notFound()
@@ -49,7 +81,7 @@ export const Route = createRootRoute({
   loader: () => getSeoOrigin(),
   head: ({ loaderData, matches }) => {
     const matchedPath = matches.at(-1)?.pathname ?? ''
-    const path = matchedPath === '/en' ? '/' : matchedPath.slice(3)
+    const path = toPublicPath(matchedPath)
     const canIndex =
       loaderData && new URL(loaderData).hostname === productionHost &&
       isIndexablePath(path)
@@ -137,11 +169,62 @@ export const Route = createRootRoute({
   },
   component: RootComponent,
   errorComponent: MaintenanceErrorComponent,
+  notFoundComponent: NotFoundComponent,
   shellComponent: RootDocument,
 })
 
 function RootComponent() {
   return <Outlet />
+}
+
+function NotFoundComponent() {
+  const featuredGames = launchCatalog.slice(0, 6)
+
+  return (
+    <SiteLayout locale="en">
+      <section className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
+        <p className="text-sm font-semibold uppercase tracking-wide text-primary">
+          404 Error
+        </p>
+        <h1 className="mt-3 text-3xl font-semibold leading-tight sm:text-4xl">
+          Page Not Found
+        </h1>
+        <p className="mt-4 max-w-2xl text-base leading-7 text-base-content/70">
+          The page or game you are looking for is not available. Browse the full catalog of free
+          browser puzzle games or jump straight into one of our featured games below.
+        </p>
+
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Link className="btn btn-primary" params={{ locale: 'en' }} to="/$locale">
+            Browse All Browser Games
+          </Link>
+          <Link className="btn btn-outline" params={{ locale: 'en' }} to="/$locale/about">
+            About Tiny Web Game
+          </Link>
+        </div>
+
+        <div className="mt-10">
+          <h2 className="text-xl font-semibold">Featured Browser Games</h2>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {featuredGames.map((entry) => (
+              <Link
+                className="rounded-lg border border-base-300 bg-base-100 p-4 shadow-sm transition hover:border-primary/40 hover:shadow-md"
+                key={entry.id}
+                params={{ gameId: entry.id, locale: 'en' }}
+                search={{}}
+                to="/$locale/games/$gameId"
+              >
+                <p className="font-semibold text-base-content">{entry.metadata.name}</p>
+                <p className="mt-1 line-clamp-2 text-sm text-base-content/70">
+                  {entry.metadata.description}
+                </p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+    </SiteLayout>
+  )
 }
 
 function MaintenanceErrorComponent() {

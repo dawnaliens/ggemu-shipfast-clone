@@ -2,7 +2,6 @@ import { createServerFn } from '@tanstack/react-start'
 import { getRequestUrl } from '@tanstack/react-start/server'
 
 import type { Locale } from '#/lib/ggemu'
-import { normalizeLocale } from '#/lib/i18n'
 
 export const seoLocales = ['zh-CN', 'en', 'ja'] as const satisfies ReadonlyArray<Locale>
 
@@ -13,7 +12,12 @@ export const getSeoOrigin = createServerFn({ method: 'GET' }).handler(() => {
 export function getDocumentLang(pathname: string) {
   const [, locale] = pathname.split('/')
 
-  return normalizeLocale(locale)
+  // Default to English for this English-first site (including 404 routes)
+  if (locale === 'zh-CN' || locale === 'ja') {
+    return locale
+  }
+
+  return 'en'
 }
 
 export function getLocalizedSeoLinks({

@@ -1,6 +1,6 @@
 {
-  "short_name": "GGEMU",
-  "name": "GGEMU",
+  "short_name": "Tiny Web Game",
+  "name": "Tiny Web Game",
   "icons": [
     {
       "src": "logo.png",

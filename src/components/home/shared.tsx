@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router'
 
+import { AppIcon } from '#/components/app-icon'
 import {
   GameCardPreviewVideo,
   gameCardPreviewHandlers,
@@ -146,7 +147,7 @@ export function SearchForm({
           value={filters.query}
         />
         <button className="btn btn-primary w-full" disabled={isLoading} type="submit">
-          <i className="ri-search-line" />
+          <AppIcon name="search" />
           {t.search}
         </button>
         <FilterSelects
@@ -172,7 +173,7 @@ export function SearchForm({
           value={filters.query}
         />
         <button className="btn btn-primary join-item" disabled={isLoading} type="submit">
-          <i className="ri-search-line" />
+          <AppIcon name="search" />
           {t.search}
         </button>
       </div>
@@ -246,7 +247,7 @@ export function FilterSelects({
         onClick={onReset}
         type="button"
       >
-        <i className="ri-refresh-line" />
+        <AppIcon name="refresh" />
         {t.reset}
       </button>
     </>
@@ -288,8 +289,14 @@ export function GamesSection({
 
       {games.length > 0 ? (
         <div className={`${gridClassName} ${isLoading ? 'opacity-60' : ''}`}>
-          {games.map((game) => (
-            <GameCard game={game} key={game._id ?? game.url_slug} lang={lang} />
+          {games.map((game, index) => (
+            <GameCard
+              eager={index < 5}
+              game={game}
+              highPriority={index === 0}
+              key={game._id ?? game.url_slug}
+              lang={lang}
+            />
           ))}
         </div>
       ) : (
@@ -298,29 +305,31 @@ export function GamesSection({
         </div>
       )}
 
-      <div className="join mx-auto pt-1">
-        <button
-          className={`btn join-item ${page <= 1 ? 'btn-disabled' : ''}`}
-          disabled={isLoading || page <= 1}
-          onClick={() => onLoadPage(Math.max(1, page - 1))}
-          type="button"
-        >
-          <i className="ri-arrow-left-s-line" />
-          {t.previous}
-        </button>
-        <button className="btn join-item btn-disabled">
-          {formatCopy(t.page, { page, pages })}
-        </button>
-        <button
-          className={`btn join-item ${page >= pages ? 'btn-disabled' : ''}`}
-          disabled={isLoading || page >= pages}
-          onClick={() => onLoadPage(Math.min(pages, page + 1))}
-          type="button"
-        >
-          {t.next}
-          <i className="ri-arrow-right-s-line" />
-        </button>
-      </div>
+      {pages > 1 ? (
+        <div className="join mx-auto pt-1">
+          <button
+            className={`btn join-item ${page <= 1 ? 'btn-disabled' : ''}`}
+            disabled={isLoading || page <= 1}
+            onClick={() => onLoadPage(Math.max(1, page - 1))}
+            type="button"
+          >
+            <AppIcon name="arrow-left" />
+            {t.previous}
+          </button>
+          <button className="btn join-item btn-disabled">
+            {formatCopy(t.page, { page, pages })}
+          </button>
+          <button
+            className={`btn join-item ${page >= pages ? 'btn-disabled' : ''}`}
+            disabled={isLoading || page >= pages}
+            onClick={() => onLoadPage(Math.min(pages, page + 1))}
+            type="button"
+          >
+            {t.next}
+            <AppIcon name="arrow-right" />
+          </button>
+        </div>
+      ) : null}
     </section>
   )
 }
@@ -372,7 +381,17 @@ function HomeBlogPostCard({
   )
 }
 
-function GameCard({ game, lang }: { game: PublicGame; lang: Locale }) {
+function GameCard({
+  eager = false,
+  game,
+  highPriority = false,
+  lang,
+}: {
+  eager?: boolean
+  game: PublicGame
+  highPriority?: boolean
+  lang: Locale
+}) {
   const gameId = game.url_slug || game._id || ''
   const platformBadge = getPlatformBadge(game)
 
@@ -389,8 +408,12 @@ function GameCard({ game, lang }: { game: PublicGame; lang: Locale }) {
           <img
             alt={game.name ?? 'Game cover'}
             className="h-full w-full object-cover"
-            loading="lazy"
+            decoding="async"
+            fetchPriority={highPriority ? 'high' : undefined}
+            height={384}
+            loading={eager ? 'eager' : 'lazy'}
             src={game.game_cover}
+            width={512}
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center text-base-content/40">
