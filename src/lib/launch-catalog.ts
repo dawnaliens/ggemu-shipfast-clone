@@ -443,6 +443,33 @@ export const launchCatalog = [
     'Launch the ball, then use the left and right flippers to keep it in play. Wait until the ball is close to a flipper before hitting it. Try to send it back toward the upper part of the table to reach more targets.',
     'Pinball',
   ),
+  game(
+    'market-sort',
+    'market-sort-html5',
+    'Market Sort',
+    'https://storage.ggemu.com/games/69d78e67ad2d3fc837ceaa40/game_cover.jpg',
+    'Sort mixed groceries so each shelf holds just one kind of item.',
+    'Select an item, then select the shelf where you want to put it. Group matching goods on the same shelf and leave an empty spot for moves that free up other items. Use the undo button if you run out of room.',
+    'Sorting puzzle',
+  ),
+  game(
+    'i-spy',
+    'i-spy-html5-2012',
+    'I-SPY',
+    'https://storage.ggemu.com/games/6999b249918c0efd7fd062d1/game_cover.jpg',
+    'Find hidden objects and animals in busy scenes inspired by New Zealand.',
+    'Pick a scene and look for the objects the game asks you to find. Click or tap a match to mark it. Try Freeplay to explore at your own pace, or choose Challenge to race the clock.',
+    'Hidden-object puzzle',
+  ),
+  game(
+    'roadster-rush',
+    'roadster-rush-html5-2020',
+    'Roadster Rush',
+    'https://storage.ggemu.com/games/6ad2ac95edf7ef5ea83eb873/game_cover.jpg',
+    'Weave through highway traffic and collect coins in an arcade driving game.',
+    'Steer left and right to change lanes. Look past the car directly ahead so you can spot the next open lane early. Pick up coins along a clear route and keep driving as long as you can without crashing.',
+    'Arcade driving',
+  ),
 ]
 
 export function findLaunchGame(id: string) {

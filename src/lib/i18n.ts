@@ -81,6 +81,9 @@ const gameDeviceAnswers = new Map([
   ['battle-nint3d', 'Use a desktop browser with a mouse to select cards and deploy fighters.'],
   ['colorturntable', 'Use a desktop or laptop browser. Click with the mouse to rotate the wheel.'],
   ['sephora-pinball', 'Use a modern browser and follow the on-screen prompts for the flippers and ball launcher.'],
+  ['market-sort', 'Click or tap to pick up an item, then select where you want to place it.'],
+  ['i-spy', 'Use the mouse on a desktop or tap on a touch screen to mark objects you find.'],
+  ['roadster-rush', 'Use a desktop or laptop browser with the left and right arrow keys to steer.'],
 ])
 
 export function getGameDetailFaqs(game: PublicGame, locale: Locale) {
