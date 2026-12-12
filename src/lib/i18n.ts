@@ -83,6 +83,9 @@ const gameDeviceAnswers = new Map([
   ['market-sort', 'Click or tap to pick up an item, then select where you want to place it.'],
   ['i-spy', 'Use the mouse on a desktop or tap on a touch screen to mark objects you find.'],
   ['roadster-rush', 'Use a desktop or laptop browser with the left and right arrow keys to steer.'],
+  ['snapstyle-dress-up', 'Use a mouse to browse the wardrobe and choose clothes, shoes, and accessories for your character.'],
+  ['ouigo-pinball', 'Play in a desktop browser with a keyboard. Follow the table prompts for the launcher and the two flipper keys.'],
+  ['snooker-ai', 'Use a desktop or laptop browser so you can see the whole table while adjusting your aim and shot power.'],
 ])
 
 export function getGameDetailFaqs(game: PublicGame, locale: Locale) {

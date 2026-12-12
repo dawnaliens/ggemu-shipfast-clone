@@ -8,6 +8,7 @@ import {
   getRelatedLaunchGames,
   isIndexablePath,
   launchCatalog,
+  siteDescription,
 } from '#/lib/launch-catalog'
 import { getDocumentLang } from '#/lib/seo'
 
@@ -19,7 +20,7 @@ describe('SEO and AdSense catalog invariants', () => {
   it('connects every game page with at least 6 inbound links (0 orphans)', () => {
     const inbound = new Map<string, number>()
     for (const entry of launchCatalog) {
-      inbound.set(entry.id, 1) // 1 link from homepage (all 48 rendered in SSR)
+      inbound.set(entry.id, 1) // One homepage link per game
     }
 
     for (const entry of launchCatalog) {
@@ -37,7 +38,15 @@ describe('SEO and AdSense catalog invariants', () => {
     }
   })
 
-  it('partitions all 48 games cleanly across 6 indexable topic category hubs', () => {
+  it('keeps the homepage and category game counts in sync with the catalog', () => {
+    expect(siteDescription).toContain(`Play ${launchCatalog.length} free`)
+    for (const category of gameTopicCategories) {
+      const count = getGamesByTopicCategory(category.slug).length
+      expect(category.metaDescription).toContain(`Play ${count} free`)
+    }
+  })
+
+  it('partitions all games cleanly across 6 indexable topic category hubs', () => {
     expect(gameTopicCategories).toHaveLength(6)
     const coveredIds = new Set<string>()
 
@@ -76,7 +85,7 @@ describe('SEO and AdSense catalog invariants', () => {
     }
   })
 
-  it('keeps all 48 English game titles concise and descriptions descriptive', () => {
+  it('keeps all English game titles concise and descriptions descriptive', () => {
     for (const entry of launchCatalog) {
       const seo = buildGameDetailSeo(entry.metadata, 'en')
       expect(seo.title.startsWith(`Play ${entry.metadata.name} Online`)).toBe(true)

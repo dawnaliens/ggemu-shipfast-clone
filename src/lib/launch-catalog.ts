@@ -1,9 +1,9 @@
 import type { PublicGame } from './ggemu'
 
 export const productionHost = 'tinywebgame.com'
-export const catalogLastUpdated = '2026-12-11'
+export const catalogLastUpdated = '2026-12-13'
 export const siteDescription =
-  'Play 48 free browser puzzle and casual games, from Minesweeper and Sudoku to sticker puzzles and platformers. Instant play with no download or signup.'
+  'Play 51 free browser puzzle and casual games, from Minesweeper and Sudoku to sticker puzzles and platformers. Instant play with no download or signup.'
 
 export const legalPublicPaths = ['/about', '/contact', '/privacy', '/terms'] as const
 
@@ -473,6 +473,33 @@ export const launchCatalog = [
     'Steer left and right to change lanes. Look past the car directly ahead so you can spot the next open lane early. Pick up coins along a clear route and keep driving as long as you can without crashing.',
     'Arcade driving',
   ),
+  game(
+    'snapstyle-dress-up',
+    'snapstyle-dress-up-html5',
+    'SnapStyle Dress Up',
+    'https://storage.ggemu.com/games/69d71dee3388c5955b0b50ad/game_cover.jpg',
+    'Mix clothes, shoes, and accessories in SnapStyle Dress Up. Build a look around one favorite piece and try a second outfit with it.',
+    'Choose a character and open a wardrobe category. Select a top and a skirt or trousers, or try a dress. Pick shoes and accessories to finish the outfit. Revisit a category to swap an item and see how it changes the look.',
+    'Dress-up game',
+  ),
+  game(
+    'ouigo-pinball',
+    'ouigo-pinball-html5',
+    'OUIGO Pinball',
+    'https://storage.ggemu.com/games/69c119e30a512b57609fab9b/game_cover.jpg',
+    'Send the ball up railway ramps and bounce it off bumpers on the colorful, train-themed OUIGO Pinball table.',
+    'Launch the ball and follow it back down the table. Tap the flipper on the side where the ball lands to send it back up. Aim for the ramps and targets, and keep the ball out of the gap between the flippers.',
+    'Pinball',
+  ),
+  game(
+    'snooker-ai',
+    'snooker-ai-html5',
+    'Snooker AI',
+    'https://storage.ggemu.com/games/6999b160918c0efd7fd062cc/game_cover.jpg',
+    'Play snooker against a computer opponent. Plan a run of reds and colors, then use the shot replay to check where the cue ball went.',
+    'Choose an AI level. Aim the white cue ball at a red, set the power, and take your shot. After potting a red, play a color. Alternate until the reds are gone, then clear the colors in order from yellow to black.',
+    'Cue sports',
+  ),
 ]
 
 export type GameTopicCategory = {
@@ -516,11 +543,11 @@ export const gameTopicCategories: ReadonlyArray<GameTopicCategory> = [
     shortName: 'Hidden & Creative',
     metaTitle: 'Free Hidden Object & Creative Games | Tiny Web Game',
     metaDescription:
-      'Play 8 free hidden-object, point-and-click, sticker, room design, and virtual pet games in your browser with no download required.',
+      'Play 9 free hidden-object, point-and-click, dress-up, sticker, room design, and virtual pet games in your browser with no download required.',
     intro:
       'Search monochrome scenes for hidden stars, decorate cozy rooms, build wooden train tracks, or care for a pixel-art virtual pet.',
     guideParagraph:
-      'If you prefer curiosity and creativity over timers, this collection brings together point-and-click mysteries and relaxing sandbox games. Uncover clever visual secrets in Find Star 14, Find Star 15, HER TREES: First Puzzle, and I-SPY, or slow down with Sticker Book Puzzle, Decor Life, Choo Choo World, and Tamaweb. Every game here is controlled with simple mouse clicks and drags in a standard browser.',
+      'If you prefer curiosity and creativity over timers, this collection brings together point-and-click mysteries and relaxing sandbox games. Uncover clever visual secrets in Find Star 14, Find Star 15, HER TREES: First Puzzle, and I-SPY, or slow down with Sticker Book Puzzle, Decor Life, Choo Choo World, and Tamaweb. Try matching shoes to your favorite outfit in SnapStyle Dress Up.',
   },
   {
     slug: 'physics-and-platformers',
@@ -540,11 +567,11 @@ export const gameTopicCategories: ReadonlyArray<GameTopicCategory> = [
     shortName: 'Arcade & Reflex',
     metaTitle: 'Free Arcade & Reflex Browser Games | Tiny Web Game',
     metaDescription:
-      'Play 8 free HTML5 arcade, pinball, tower defense, survival, and reflex games online in your browser. Instant play with no download.',
+      'Play 9 free HTML5 arcade, pinball, tower defense, survival, and reflex games online in your browser. Instant play with no download.',
     intro:
       'Fast sessions built around crisp timing, dodging, tower upgrades, and chasing a higher score in minutes.',
     guideParagraph:
-      'When you want instant energy instead of slow deduction, jump into quick arcade loops. Test one-button timing in Chaotic Spin and Micro Waver, steer through hazards in Cyber Snake and Doodle Shooter, defend waves in Cat Survivors, CatRobot Idle TD, and Battle Nint3D, or launch balls across SEPHORA Pinball. Each game opens straight in your browser for short, repeatable runs.',
+      'Test one-button timing in Chaotic Spin and Micro Waver, steer through hazards in Cyber Snake and Doodle Shooter, or defend against waves in Cat Survivors, CatRobot Idle TD, and Battle Nint3D. For a change of pace, try hitting the bumpers in SEPHORA Pinball or sending a ball up the railway ramps in OUIGO Pinball.',
   },
   {
     slug: 'sports-and-racing',
@@ -552,11 +579,11 @@ export const gameTopicCategories: ReadonlyArray<GameTopicCategory> = [
     shortName: 'Sports & Racing',
     metaTitle: 'Free Sports & Racing Browser Games | Tiny Web Game',
     metaDescription:
-      'Play 9 free browser sports, kart racing, highway driving, snowboarding, and 3D simulation games online with no download required.',
+      'Play 10 free browser sports, snooker, kart racing, highway driving, snowboarding, and 3D simulation games online with no download required.',
     intro:
       'Cue sports, badminton, table soccer, downhill snowboarding, kart racing, and relaxing 3D simulations playable right in your browser.',
     guideParagraph:
-      'Challenge computer opponents or a friend on the same device across Pool Battle, Sport Battle, Foosball 2018, and Smash Badminton. Prefer speed and flow? Carve down endless slopes in FLOWLINE, race cardboard tracks in Kartboard, weave through highway traffic in Roadster Rush, roam open roads in Ride Tales, or unwind splitting logs in Firewood Splitting Simulator. All nine games launch in modern desktop browsers without installation.',
+      'Challenge computer opponents or a friend on the same device across Pool Battle, Sport Battle, Foosball 2018, and Smash Badminton. Practice cue ball placement against the computer in Snooker AI. Prefer speed and flow? Carve down endless slopes in FLOWLINE, race cardboard tracks in Kartboard, weave through highway traffic in Roadster Rush, roam open roads in Ride Tales, or unwind splitting logs in Firewood Splitting Simulator.',
   },
 ] as const
 
@@ -579,6 +606,7 @@ const categoryGroups: Record<string, string> = {
   'Point-and-click puzzle': 'hidden-and-creative',
   'Sticker puzzle': 'hidden-and-creative',
   'Room decoration': 'hidden-and-creative',
+  'Dress-up game': 'hidden-and-creative',
   'Building game': 'hidden-and-creative',
   'Virtual pet simulation': 'hidden-and-creative',
   'Puzzle-platformer': 'physics-and-platformers',

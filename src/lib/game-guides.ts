@@ -537,6 +537,39 @@ export const gameGuides: Record<string, GameGuide> = {
     bestFor:
       'Arcade driving fans looking for fast keyboard lane-dodging runs during a brief break.',
   },
+  'snapstyle-dress-up': {
+    overview:
+      'How many different outfits can you make with the same pair of jeans? Try a patterned top and a small bag for a day out. Keep the jeans, switch to a plain top, and add a bright bow. Comparing the two looks makes it easy to see which details draw your eye first.',
+    tips: [
+      'Pick one color from a patterned piece and repeat it in the shoes or a hair accessory to tie the outfit together.',
+      'If a bag disappears against a skirt of the same color, try a lighter shade or choose a contrasting shape.',
+      'Give yourself a theme, such as a garden picnic. Change just two items to turn that outfit into a party look.',
+    ],
+    bestFor:
+      'Players who like paper dolls, color combinations, and making up their own fashion challenges.',
+  },
+  'ouigo-pinball': {
+    overview:
+      'The pink railway tracks curl around the right side of the table, while a second ramp climbs on the left. Pick one entrance and see if you can reach it twice from the same flipper. A shot that misses the ramp can still score as the ball ricochets around the bumpers.',
+    tips: [
+      'Watch the lower end of a rail as the ball travels along it. You can often tell which flipper you will need before the ball drops.',
+      'On a slow return, let the ball roll a little closer to the tip of the flipper. Notice how the angle changes on the next shot.',
+      'After a fast rebound, look at the space just above the OUIGO logo to judge which way the ball is moving.',
+    ],
+    bestFor:
+      'Pinball fans who enjoy learning a table by repeating one ramp shot at a time.',
+  },
+  'snooker-ai': {
+    overview:
+      'A break is the number of points you score in one visit to the table. A red earns one point, so the color you play next makes a big difference. A red followed by a black scores eight. A red and a pink score seven and might leave you an easier shot at the next red.',
+    tips: [
+      'Before playing a red, pick a color you can reach from the spot where you expect the white to stop.',
+      'Use the replay after an overhit shot. Check how far the cue ball traveled past the position you wanted and reduce the power on a similar angle.',
+      'For the final clearance, remember the sequence yellow, green, brown, blue, pink, black. Plan your position for the next ball in that order.',
+    ],
+    bestFor:
+      'Players who enjoy planning a few shots ahead and practicing cue ball control against a computer opponent.',
+  },
 }
 
 export function getGameGuide(id?: string): GameGuide | undefined {
