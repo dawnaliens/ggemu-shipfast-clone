@@ -37,6 +37,7 @@ export function getHomeFaqs(_locale: Locale) {
 }
 
 const gameDeviceAnswers = new Map([
+  ['minesweeper', 'Choose a board on the setup screen and press the triangle. Use a mouse to reveal squares and try right-clicking to flag. On touch screens, check the flag controls before opening a suspected mine.'],
   ['ebb', 'Use a desktop or laptop browser with a keyboard. EBB uses WASD to move and Space to jump.'],
   ['ultimate-sudoku', 'Use a desktop or mobile browser. Select a square and use the on-screen numbers to fill it.'],
   ['sticker-book-puzzle', 'Use a desktop or mobile browser. Drag a sticker to its outline with a mouse or touch.'],
@@ -156,37 +157,11 @@ export function getGameDetailFaqs(game: PublicGame, locale: Locale) {
 
   const slug = game.url_slug ?? ''
   const gameplay = gameplayQuestions.get(slug)
+  const controls = gameDeviceAnswers.get(slug)
   return [
     ...(gameplay ? [gameplay] : []),
-    {
-      question: `Can I play ${name} online?`,
-      answer: `Yes. You can play ${name} directly in your browser. Open the game page and click play to start without setting up an emulator first.`,
-    },
-    {
-      question: `Do I need to download anything to play ${name}?`,
-      answer: `No. ${name} is available as a no-download browser game, so you can start playing without installing extra software or downloading files.`,
-    },
-    {
-      question: `What platform or genre is ${name}?`,
-      answer: `${name}${platform ? ` is ${getEnglishArticle(platform)} ${platform} game` : ' is a browser game'}${category ? ` in the ${category} category` : ''}. Browse the related games below or filter by category on the home page to discover similar browser games.`,
-    },
-    {
-      question: `What devices can run ${name}?`,
-      answer: gameDeviceAnswers.get(game.url_slug ?? '') ?? `${name} is playable in a modern desktop browser.`,
-    },
-    ...(developer
-      ? [
-          {
-            question: `Who developed ${name}?`,
-            answer: `${name} is listed with developer information for ${developer}. You can also browse related games from the same developer or genre.`,
-          },
-        ]
-      : []),
+    ...(controls ? [{ question: `Which controls should I use for ${name}?`, answer: controls }] : []),
   ]
-}
-
-function getEnglishArticle(word: string) {
-  return /^(?:[aeiou]|html)/i.test(word.trim()) ? 'an' : 'a'
 }
 
 function compactText(value: string) {

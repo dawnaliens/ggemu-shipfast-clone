@@ -11,9 +11,9 @@ export type GameGuide = {
 export const gameGuides: Record<string, GameGuide> = {
   minesweeper: {
     overview:
-      'Minesweeper turns a blank grid into a pure deduction exercise where every revealed number tells you exactly how many hidden mines touch its eight surrounding squares. Because there is no guesswork required on opening clusters, each board rewards calm pattern recognition over speed, making it one of the most replayable logic puzzles ever built for a browser.',
+      'Minesweeper turns a blank grid into a pure deduction exercise where every revealed number tells you exactly how many hidden mines touch its eight surrounding squares. A large opening gives you a frontier of clues to compare. Some positions still require a guess, so check the whole frontier before taking a chance.',
     tips: [
-      'Learn the classic 1-2-1 edge pattern early: the two outer squares along the wall always hide mines, while the center square is safe.',
+      'On a straight edge with just three aligned unknowns and no adjacent flags, a 1-2-1 puts mines at both ends and leaves the middle safe.',
       'Flagging confirmed mines helps you count remaining neighbors quickly, especially around 3s and 4s near board corners.',
       'When an area looks stuck, scan the opposite edge of the open frontier before guessing—another number often resolves the shared mine count.',
     ],

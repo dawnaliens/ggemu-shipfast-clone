@@ -96,6 +96,24 @@ describe('SEO and AdSense catalog invariants', () => {
     }
   })
 
+  it('gives each game a distinct gameplay problem and specific control advice', () => {
+    const questions = new Set<string>()
+    const answers = new Set<string>()
+    for (const { metadata, id } of launchCatalog) {
+      const items = getGameDetailFaqs(metadata, 'en')
+      expect(items, id).toHaveLength(2)
+      expect(items[0].question, id).toMatch(/\?$/)
+      expect(items[1].question).toContain(metadata.name)
+      for (const { question, answer } of items) {
+        expect(answer, id).not.toMatch(/emulator/i)
+        expect(questions.has(question), id).toBe(false)
+        expect(answers.has(answer), id).toBe(false)
+        questions.add(question)
+        answers.add(answer)
+      }
+    }
+  })
+
   it('uses grammatically correct FAQ text without "a HTML5"', () => {
     for (const entry of launchCatalog) {
       const faqs = getGameDetailFaqs(entry.metadata, 'en')
