@@ -1,3 +1,4 @@
+import { gameplayQuestions } from './gameplay-questions'
 import type { Locale, PublicGame } from '#/lib/ggemu'
 import { enHomeFaqs, enMessages } from '#/lib/i18n/en'
 
@@ -85,6 +86,7 @@ const gameDeviceAnswers = new Map([
   ['roadster-rush', 'Use a desktop or laptop browser with the left and right arrow keys to steer.'],
   ['snapstyle-dress-up', 'Use a mouse to browse the wardrobe and choose clothes, shoes, and accessories for your character.'],
   ['ouigo-pinball', 'Play in a desktop browser with a keyboard. Follow the table prompts for the launcher and the two flipper keys.'],
+  ['bfcm-2026-skate', 'Use a desktop keyboard. Press Up to start rolling, steer with Left and Right, and use Space to jump. If the arrows scroll the page, click inside the park to give the game focus.'],
   ['snooker-ai', 'Use a desktop or laptop browser so you can see the whole table while adjusting your aim and shot power.'],
 ])
 
@@ -152,7 +154,10 @@ export function getGameDetailFaqs(game: PublicGame, locale: Locale) {
     ]
   }
 
+  const slug = game.url_slug ?? ''
+  const gameplay = gameplayQuestions.get(slug)
   return [
+    ...(gameplay ? [gameplay] : []),
     {
       question: `Can I play ${name} online?`,
       answer: `Yes. You can play ${name} directly in your browser. Open the game page and click play to start without setting up an emulator first.`,

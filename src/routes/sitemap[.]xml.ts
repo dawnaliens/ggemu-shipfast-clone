@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import {
-  catalogLastUpdated,
+  catalogPageLastModified,
   gameTopicCategories,
   launchCatalog,
   productionHost,
@@ -17,7 +17,7 @@ export const Route = createFileRoute('/sitemap.xml')({
         ]
         const entries = paths.map(
           (path) =>
-            `  <url><loc>https://${productionHost}${path}</loc><lastmod>${catalogLastUpdated}</lastmod></url>`,
+            `  <url><loc>https://${productionHost}${path}</loc><lastmod>${catalogPageLastModified(path)}</lastmod></url>`,
         )
 
         return new Response(

@@ -1,9 +1,20 @@
 import type { PublicGame } from './ggemu'
 
 export const productionHost = 'tinywebgame.com'
-export const catalogLastUpdated = '2026-12-13'
+export const catalogLastUpdated = '2026-12-18'
+const pageUpdates = new Map([
+  ['/category/sports-and-racing', '2026-12-18'],
+  ['/games/bfcm-2026-skate', '2026-12-18'],
+])
+
+export function catalogPageLastModified(path: string) {
+  if (path === '/') return catalogLastUpdated
+  // Existing entries shared this timestamp before per-page tracking began.
+  return pageUpdates.get(path) ?? '2026-12-15'
+}
+
 export const siteDescription =
-  'Play 51 free browser puzzle and casual games, from Minesweeper and Sudoku to sticker puzzles and platformers. Instant play with no download or signup.'
+  'Play 52 free browser puzzle and casual games, from Minesweeper and Sudoku to sticker puzzles and platformers. Instant play with no download or signup.'
 
 export const legalPublicPaths = ['/about', '/contact', '/privacy', '/terms'] as const
 
@@ -492,6 +503,16 @@ export const launchCatalog = [
     'Pinball',
   ),
   game(
+    'bfcm-2026-skate',
+    'bfcm-2026-skate-html5-2026',
+    'BFCM 2026 Skate',
+    'https://storage.ggemu.com/games/6b105ce195749892dafb9de5/game_cover.webp',
+    'Explore a 3D skate park on inline skates. Roll down the waterfront ramps, practice jumps, and find a smooth route around the giant globe.',
+    'Select Play Now, then Start when prompted. Wait for the skater to appear on the starting platform. Press the up arrow to roll forward, steer with the left and right arrows, and tap Space to jump. Try the wide slope straight ahead first.',
+    'Sports',
+    1,
+  ),
+  game(
     'snooker-ai',
     'snooker-ai-html5',
     'Snooker AI',
@@ -579,11 +600,11 @@ export const gameTopicCategories: ReadonlyArray<GameTopicCategory> = [
     shortName: 'Sports & Racing',
     metaTitle: 'Free Sports & Racing Browser Games | Tiny Web Game',
     metaDescription:
-      'Play 10 free browser sports, snooker, kart racing, highway driving, snowboarding, and 3D simulation games online with no download required.',
+      'Play 11 free browser sports, skating, snooker, kart racing, snowboarding, and 3D simulation games online with no download required.',
     intro:
       'Cue sports, badminton, table soccer, downhill snowboarding, kart racing, and relaxing 3D simulations playable right in your browser.',
     guideParagraph:
-      'Challenge computer opponents or a friend on the same device across Pool Battle, Sport Battle, Foosball 2018, and Smash Badminton. Practice cue ball placement against the computer in Snooker AI. Prefer speed and flow? Carve down endless slopes in FLOWLINE, race cardboard tracks in Kartboard, weave through highway traffic in Roadster Rush, roam open roads in Ride Tales, or unwind splitting logs in Firewood Splitting Simulator.',
+      'Challenge computer opponents or a friend on the same device across Pool Battle, Sport Battle, Foosball 2018, and Smash Badminton. Practice cue ball placement against the computer in Snooker AI. Explore the waterfront skate park in BFCM 2026 Skate. Prefer speed and flow? Carve down endless slopes in FLOWLINE, race cardboard tracks in Kartboard, weave through highway traffic in Roadster Rush, roam open roads in Ride Tales, or unwind splitting logs in Firewood Splitting Simulator.',
   },
 ] as const
 

@@ -559,6 +559,17 @@ export const gameGuides: Record<string, GameGuide> = {
     bestFor:
       'Pinball fans who enjoy learning a table by repeating one ramp shot at a time.',
   },
+  'bfcm-2026-skate': {
+    overview:
+      'From the starting platform you can see a giant globe, wind turbines out at sea and several paths through the park. Pick one landmark before you roll down. Try to reach the globe on your first run, then look for a different way back. The curved edges of the ramps make even a short route worth repeating.',
+    tips: [
+      'Start near the middle of the ramp. If you drift sideways on the descent, make one short steering correction and let the camera settle.',
+      'Practice a jump on flat ground first. Watch how far you travel before your wheels touch down, then leave that much clear space beyond your next ramp.',
+      'Use the orange checkerboard ramps as a reference. Approach the same ramp twice, changing only where you press Space, and compare your landing spots.',
+    ],
+    bestFor:
+      'Players who like exploring a 3D park at their own pace and practicing the same jump from different angles.',
+  },
   'snooker-ai': {
     overview:
       'A break is the number of points you score in one visit to the table. A red earns one point, so the color you play next makes a big difference. A red followed by a black scores eight. A red and a pink score seven and might leave you an easier shot at the next red.',
