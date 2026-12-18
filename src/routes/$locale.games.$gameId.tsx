@@ -260,7 +260,7 @@ function LocalizedGameDetailPage() {
   return (
     <SiteLayout locale={lang}>
       <div className="bg-base-100">
-        <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-4 sm:px-6 sm:py-8 lg:px-8">
+        <div google-side-rail-overlap="false" className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-4 sm:px-6 sm:py-8 lg:px-8">
           <section>
             <nav aria-label="Breadcrumb" className="breadcrumbs text-sm">
               <ul className="min-w-0">
@@ -355,6 +355,13 @@ function LocalizedGameDetailPage() {
                   />
                 </div>
               </div>
+
+              <p className="max-w-2xl text-sm leading-6 text-base-content/75">
+                Opens GGEMU in a new tab. Choose Play Now or Start there if prompted.
+                GGEMU may use cookies and show ads.{' '}
+                {siteConfig.GGEMU_REFCODE && 'We may earn a share of revenue when you play. '}
+                <a href="/privacy" className="link">Privacy details</a>
+              </p>
 
               {typeof game.plays_count === 'number' || typeof game.views_count === 'number' ? (
                 <div className="grid grid-cols-2 gap-4 text-left sm:max-w-md sm:gap-6">
@@ -632,7 +639,6 @@ async function createPosterDataUrl({
   await drawPosterCover(context, game)
   const titleBottom = drawPosterTitle(context, game.name || siteConfig.SITE_NAME)
   drawPosterKeywords(context, game.keywords, titleBottom + 14)
-  drawPosterQrCard(context)
   await drawPosterQr(context, url)
   drawPosterCta(context, cta)
 
@@ -729,9 +735,6 @@ function drawPosterKeywords(
   lines.forEach((line, index) => {
     context.fillText(line, 48, y + index * 30, 640)
   })
-}
-
-function drawPosterQrCard(context: CanvasRenderingContext2D) {
 }
 
 async function drawPosterQr(context: CanvasRenderingContext2D, url: string) {

@@ -89,7 +89,7 @@ function ContactPage() {
 
         <p className="mt-8 text-sm text-base-content/65">
           Looking for policy details? Read our{' '}
-          <Link className="link link-primary" params={{ locale: lang }} to="/$locale/privacy-policy">
+          <Link className="link link-primary" params={{ locale: lang }} reloadDocument to="/$locale/privacy-policy">
             Privacy Policy
           </Link>{' '}
           and{' '}

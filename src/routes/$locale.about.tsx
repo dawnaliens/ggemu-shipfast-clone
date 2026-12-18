@@ -13,11 +13,11 @@ const aboutSections = [
   },
   {
     title: 'Built for quick browser breaks',
-    body: 'Every game page summarizes what the game is about, how to play your first move, and what device works best so you can decide in seconds whether to jump in. You can play directly in the browser without installing software or creating an account.',
+    body: 'We curate games for a general audience. Every game page summarizes what the game is about, how to play your first move, and what device works best so you can decide in seconds whether to jump in. You can play directly in the browser without installing software or creating an account.',
   },
   {
     title: 'Game hosting and ownership',
-    body: 'Tiny Web Game writes and maintains the independent game directory, guides, and metadata on this website. Playable game embeds are hosted by GGEMU, and all game copyrights and trademarks belong to their respective developers and owners.',
+    body: 'Tiny Web Game writes and maintains the independent game directory, guides, and metadata on this website. GGEMU has given us permission to embed its player. GGEMU may share revenue with us when you play through our links. Game copyrights, artwork and trademarks remain with their respective owners.',
   },
   {
     title: 'Corrections and feedback',

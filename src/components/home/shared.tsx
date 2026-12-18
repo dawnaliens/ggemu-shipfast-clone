@@ -56,7 +56,7 @@ export function HomeLatestBlogPostsSection({
 
   return (
     <section className="bg-base-100">
-      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+      <div google-side-rail-overlap="false" className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-3xl">
             <h2 className="text-2xl font-semibold text-base-content">
@@ -94,7 +94,7 @@ export function HomeFaqSection({ lang }: { lang: Locale }) {
 
   return (
     <section className="bg-base-100">
-      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+      <div google-side-rail-overlap="false" className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
           <h2 className="text-2xl font-semibold text-base-content">{faq.title}</h2>
           <p className="mt-2 text-sm leading-6 text-base-content/65">
@@ -272,7 +272,7 @@ export function GamesSection({
   t,
 }: GamesSectionProps) {
   return (
-    <section className={sectionClassName}>
+    <section google-side-rail-overlap="false" className={sectionClassName}>
       {showHeader ? (
         <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
           <div>

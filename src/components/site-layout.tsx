@@ -1,3 +1,4 @@
+import { openPrivacySettings } from '#/components/third-party-scripts'
 import { Link } from '@tanstack/react-router'
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
@@ -64,7 +65,7 @@ export function SiteLayout({
   return (
     <main className="min-h-screen bg-base-100 text-base-content">
       <header className="sticky top-0 z-40 border-b border-base-300/70 bg-base-100/90 backdrop-blur">
-        <div className="navbar mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div google-side-rail-overlap="false" className="navbar mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="navbar-start">
             <Link
               className="flex min-w-0 items-center gap-3"
@@ -170,7 +171,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
 
   return (
     <footer className="border-t border-base-300 bg-base-100">
-      <div className="mx-auto max-w-7xl px-4 py-8 text-sm text-base-content/70 sm:px-6 lg:px-8">
+      <div google-side-rail-overlap="false" className="mx-auto max-w-7xl px-4 py-8 text-sm text-base-content/70 sm:px-6 lg:px-8">
         <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_auto_auto] md:items-start">
           <section className="max-w-md">
             <div className="flex items-center gap-3">
@@ -227,10 +228,14 @@ export function SiteFooter({ locale }: { locale: Locale }) {
               <Link
                 className="link-hover link"
                 params={{ locale }}
+                reloadDocument
                 to="/$locale/privacy-policy"
               >
                 {t.privacyPolicy}
               </Link>
+              <button className="link-hover link" onClick={openPrivacySettings}>
+                Privacy settings
+              </button>
               <Link
                 className="link-hover link"
                 params={{ locale }}

@@ -94,7 +94,7 @@ function TermsOfServicePage() {
             Contact page
           </Link>{' '}
           or review our{' '}
-          <Link className="link link-primary" params={{ locale: lang }} to="/$locale/privacy-policy">
+          <Link className="link link-primary" params={{ locale: lang }} reloadDocument to="/$locale/privacy-policy">
             Privacy Policy
           </Link>
           .

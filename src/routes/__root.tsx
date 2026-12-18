@@ -7,6 +7,7 @@ import {
   Scripts,
   createRootRoute,
   notFound,
+  redirect,
   useRouterState,
 } from '@tanstack/react-router'
 
@@ -19,7 +20,8 @@ import {
   productionHost,
   siteDescription,
 } from '#/lib/launch-catalog'
-import { ThirdPartyScripts } from '#/components/third-party-scripts'
+import { needsCleanDocument } from '#/lib/side-rails'
+import { AnalyticsPreferences } from '#/components/third-party-scripts'
 import { getDocumentLang, getSeoOrigin } from '#/lib/seo'
 import { serializeSiteConfig, siteConfig } from '#/lib/site-config'
 import { getSiteThemeInitScript } from '#/lib/site-themes'
@@ -68,7 +70,13 @@ function toPublicPath(matchedPath: string) {
 }
 
 export const Route = createRootRoute({
-  beforeLoad: ({ location }) => {
+  beforeLoad: ({ location, preload }) => {
+    if (!preload && typeof document !== 'undefined') {
+      const target = new URL(location.publicHref, window.location.origin)
+      if (target.origin === window.location.origin && needsCleanDocument(target)) {
+        throw redirect({ href: target.href, reloadDocument: true, replace: true })
+      }
+    }
     const path = location.pathname
     if (allowedStaticPaths.has(path)) return
 
@@ -320,6 +328,9 @@ function getMaintenanceMessages(locale: string) {
 
 function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
   const pathname = useRouterState({ select: (state) => state.location.pathname })
+  const ready = useRouterState({
+    select: state => state.status === 'idle' && state.statusCode === 200,
+  })
   const origin = Route.useLoaderData()
   const trackProduction = Boolean(origin && new URL(origin).hostname === productionHost)
 
@@ -342,17 +353,14 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
             __html: `window.__SITE_CONFIG__=${serializeSiteConfig()}`,
           }}
         />
-        <ThirdPartyScripts pathname={pathname} trackAnalytics={trackProduction} />
-        {trackProduction && siteConfig.PVUV_SITE_ID ? (
-          <script
-            defer
-            src="https://www.pvuv.ai/f.js"
-            data-api="https://in.pvuv.ai"
-            data-site={siteConfig.PVUV_SITE_ID}
-          />
-        ) : null}
+        {trackProduction && /^ca-pub-\d{16}$/.test(siteConfig.GOOGLE_ADSENSE_CLIENT.trim()) && (
+          <meta name="google-adsense-account" content={siteConfig.GOOGLE_ADSENSE_CLIENT.trim()} />
+        )}
       </head>
       <body>
+        {toPublicPath(pathname) !== '/privacy' && isIndexablePath(toPublicPath(pathname)) && (
+          <AnalyticsPreferences production={trackProduction} railPath={ready ? toPublicPath(pathname) : undefined} />
+        )}
         {children}
         <Scripts />
       </body>

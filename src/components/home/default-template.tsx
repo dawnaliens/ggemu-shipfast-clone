@@ -14,7 +14,7 @@ export function DefaultHomeTemplate(props: HomeTemplateProps) {
   return (
     <>
       <section className="bg-base-100">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-6 sm:px-6 lg:px-8">
+        <div google-side-rail-overlap="false" className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-6 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <h1 className="text-4xl font-semibold leading-tight text-base-content sm:text-5xl">
               Play Free Browser Puzzle Games
@@ -50,7 +50,7 @@ export function DefaultHomeTemplate(props: HomeTemplateProps) {
 
       <RecentPlayedGamesSection lang={lang} />
 
-      <section className="mx-auto w-full max-w-7xl px-4 pt-2 sm:px-6 lg:px-8">
+      <section google-side-rail-overlap="false" className="mx-auto w-full max-w-7xl px-4 pt-2 sm:px-6 lg:px-8">
         <h2 className="text-xl font-semibold text-base-content">
           All Browser Games ({pagination.total})
         </h2>
@@ -63,7 +63,7 @@ export function DefaultHomeTemplate(props: HomeTemplateProps) {
         showHeader={false}
       />
 
-      <section className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+      <section google-side-rail-overlap="false" className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
         <div className="max-w-3xl space-y-3 text-base leading-7 text-base-content/70">
           <h2 className="text-xl font-semibold text-base-content">Which game should I try?</h2>
           <p>

@@ -43,7 +43,7 @@ export function RecentPlayedGamesSection({
 
   return (
     <section className="bg-base-100">
-      <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
+      <div google-side-rail-overlap="false" className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
         <h2 className="text-xl font-semibold text-base-content">
           {getI18n(lang).home.recentlyPlayed}
         </h2>

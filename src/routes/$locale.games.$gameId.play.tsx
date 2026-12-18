@@ -19,16 +19,28 @@ export const Route = createFileRoute('/$locale/games/$gameId/play')({
 })
 
 function LocalizedPlayGamePage() {
-  const { embedUrl, metadata } = Route.useLoaderData()
+  const { id, embedUrl, metadata } = Route.useLoaderData()
   const url = new URL(embedUrl)
   if (siteConfig.GGEMU_REFCODE) url.searchParams.set('r', siteConfig.GGEMU_REFCODE)
 
   return (
-    <main className="min-h-screen bg-black">
+    <main className="flex h-dvh flex-col bg-black text-white">
+      <nav aria-label="Game help" className="flex items-center gap-4 bg-neutral-900 px-3 text-sm">
+        <a className="min-w-0 flex-1 truncate py-3 hover:underline" href={`/games/${id}`}>
+          ← {metadata.name} guide
+        </a>
+        <button className="shrink-0 py-3 hover:underline" onClick={() => window.location.reload()}>
+          Reload game
+        </button>
+        <a href="/contact" className="shrink-0 py-3 hover:underline" target="_blank" rel="noopener noreferrer">
+          Report issue
+        </a>
+      </nav>
       <iframe
         allow="autoplay; gamepad; fullscreen"
         allowFullScreen
-        className="h-screen w-full border-0 bg-black"
+        className="min-h-0 w-full flex-1 border-0 bg-black"
+        referrerPolicy="strict-origin"
         src={url.href}
         title={metadata.name}
       />
