@@ -471,6 +471,17 @@ export const gameGuides: Record<string, GameGuide> = {
     bestFor:
       'Tower-defense and idle-upgrade fans who enjoy active mouse aiming on desktop or tap-dragging on touch screens.',
   },
+  'clash-of-vikings': {
+    overview:
+      'The river divides the arena into two halves. Each bridge leads toward a different tower, so the first decision is where to spend the purple energy below your cards. In the tutorial you start with five points. Sending the four-point Viking up the left lane leaves just one point until the meter refills. Watch the opposite bridge while you wait.',
+    tips: [
+      'Read the purple number on each card before you drag. With five points and two cards that cost three each, you still need one more point to play both.',
+      'Practice dropping a troop just below the left bridge. On the next push, start farther back and see how much energy you recover before the troop reaches the river.',
+      'If an enemy is already crossing toward your blue tower, put a defender in its path. A troop sent down the empty lane will keep marching away from the fight.',
+    ],
+    bestFor:
+      'Players who like short tactical decisions about when to attack, which bridge to defend and how much energy to hold in reserve.',
+  },
   'battle-nint3d': {
     overview:
       'Battle Nint3D is a crisp two-lane card-deployment strategy game where timing fighter spawns and defending twin towers determines the match. Reading your opponent’s lane pressure and balancing energy costs turn short bouts into tense tactical duels.',

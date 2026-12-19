@@ -1,8 +1,10 @@
 import type { PublicGame } from './ggemu'
 
 export const productionHost = 'tinywebgame.com'
-export const catalogLastUpdated = '2026-12-18'
+export const catalogLastUpdated = '2026-12-19'
 const pageUpdates = new Map([
+  ['/category/arcade-and-reflex', '2026-12-19'],
+  ['/games/clash-of-vikings', '2026-12-19'],
   ['/category/sports-and-racing', '2026-12-18'],
   ['/games/bfcm-2026-skate', '2026-12-18'],
 ])
@@ -14,7 +16,7 @@ export function catalogPageLastModified(path: string) {
 }
 
 export const siteDescription =
-  'Play 52 free browser puzzle and casual games, from Minesweeper and Sudoku to sticker puzzles and platformers. Instant play with no download or signup.'
+  'Play 53 free browser puzzle and casual games, from Minesweeper and Sudoku to sticker puzzles and platformers. Instant play with no download or signup.'
 
 export const legalPublicPaths = ['/about', '/contact', '/privacy', '/terms'] as const
 
@@ -431,6 +433,16 @@ export const launchCatalog = [
     'Tower defense',
   ),
   game(
+    'clash-of-vikings',
+    'clash-of-vikings-html5-2016',
+    'Clash of Vikings',
+    'https://storage.ggemu.com/games/6a53dffa93023d4670695e41/game_cover.jpg',
+    'Play a real-time tower defense card game across two bridges. Send Vikings toward the red towers and keep enough energy to defend your own.',
+    'Select Battle and choose Yes for the tutorial. Click the speech bubbles until the game asks you to deploy troops. Drag a card from the bottom row onto your side of the river and release it near a bridge. Your troop will move forward on its own.',
+    'Lane strategy',
+    1,
+  ),
+  game(
     'battle-nint3d',
     'battle-nint3d-html5-2026',
     'Battle Nint3D',
@@ -588,11 +600,11 @@ export const gameTopicCategories: ReadonlyArray<GameTopicCategory> = [
     shortName: 'Arcade & Reflex',
     metaTitle: 'Free Arcade & Reflex Browser Games | Tiny Web Game',
     metaDescription:
-      'Play 9 free HTML5 arcade, pinball, tower defense, survival, and reflex games online in your browser. Instant play with no download.',
+      'Play 10 free HTML5 arcade, pinball, tower defense, survival, and reflex games online in your browser. Instant play with no download.',
     intro:
       'Fast sessions built around crisp timing, dodging, tower upgrades, and chasing a higher score in minutes.',
     guideParagraph:
-      'Test one-button timing in Chaotic Spin and Micro Waver, steer through hazards in Cyber Snake and Doodle Shooter, or defend against waves in Cat Survivors, CatRobot Idle TD, and Battle Nint3D. For a change of pace, try hitting the bumpers in SEPHORA Pinball or sending a ball up the railway ramps in OUIGO Pinball.',
+      'Test one-button timing in Chaotic Spin and Micro Waver, steer through hazards in Cyber Snake and Doodle Shooter, or defend against waves in Cat Survivors, CatRobot Idle TD, and Battle Nint3D. In Clash of Vikings, drag troop cards into two lanes and defend the bridges. For a change of pace, try hitting the bumpers in SEPHORA Pinball or sending a ball up the railway ramps in OUIGO Pinball.',
   },
   {
     slug: 'sports-and-racing',

@@ -168,6 +168,10 @@ export const gameplayQuestions = new Map<string, { question: string; answer: str
     question: 'Which enemy should I focus on when a wave spreads out?',
     answer: 'Compare how far each one has to travel before reaching the tower. Track the closest threat first, then move your aim along the advancing line. Check the far edge again after each short burst.',
   }],
+  ['clash-of-vikings', {
+    question: 'Why did my next Viking card turn gray after I played a troop?',
+    answer: 'Compare the number in the purple meter with the cost in the corner of the card. A five-point troop has to wait when the meter shows two. Let it refill or use a cheaper card when you can afford it.',
+  }],
   ['battle-nint3d', {
     question: 'What if I spend my cards in one lane and the other tower is exposed?',
     answer: 'Wait for the first opposing deployment before committing a second fighter. Keep a playable card for the quieter lane. Once the opponent commits there, decide which side needs help most.',
